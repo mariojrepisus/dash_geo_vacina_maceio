@@ -1,0 +1,51 @@
+Bairros,Prioridade,Unidades (UBS e USF) no bairro,Município,Estado,<1 ano,1 ano,2 anos,3 anos,4 anos,0 a 4 anos,5 a 9 anos ,10 a 14 anos ,15 a 19 anos,20 a 29 anos ,30 a 39 anos ,40 a 49 anos ,50 a 59 anos ,60 anos ou mais,total
+Benedito Bentes,Prioridade 1 (70-80% da pop.),"USF CAIC Benedito Bentes, Centro de Saúde Hamilton Falcão, UBS Aliomar Lins, USF Robson Cavalcante de Melo, USF Carla Nogueira, UBS Frei Damião",Maceió,Alagoas,1301,1295,1254,1259,1350,6459,7799,9581,8576,20313,19553,16759,12034,11154,112228
+Cidade Universitária,Prioridade 1 (70-80% da pop.),"Unidade de Saúde Tereza Barbosa, Posto de Saúde Jorge Duarte Quintela Cavalcante, USF Graciliano Ramos, USF Village Campestre II, USF Denisson Menezes, USF Village Campestre I",Maceió,Alagoas,1124,1119,1087,1093,1167,5590,6662,8115,7328,17144,16395,13966,9980,9268,94448
+Jacintinho,Prioridade 1 (70-80% da pop.),"UBS Waldomiro Alencar, Ubs Felício Napoleão, Clínica Da Família Dr. João Fireman, USF José Araújo Silva, USF João Moreira, URS João Paulo II",Maceió,Alagoas,1011,1007,959,958,1043,4978,6352,8071,6979,17346,17121,15006,10965,10093,96912
+Tabuleiro Do Martins,Prioridade 1 (70-80% da pop.),"Casa de Custódia da Capital, UBS José Pimentel Amorim, Hospital Universitário Professor Alberto Antunes, Sumese - UIJA - Seprev, Unidade de Saúde Vereador Sérgio Quintella, Unidade de Saúde Professor Dídimo Otto Kummer, UPA 24 horas Galba Novais de castro, Unidade de Referência Dr. Ib Gatto Falcão",Maceió,Alagoas,816,812,778,779,843,4028,5043,6337,5543,13559,13275,11553,8396,7745,75479
+Clima Bom,Prioridade 1 (70-80% da pop.),"Usb Dr. Djalma Loureiro, posto de saúde Rosane Collor",Maceió,Alagoas,714,711,681,682,738,3526,4402,5520,4838,11803,11541,10031,7283,6721,65665
+Jatiúca,Prioridade 1 (70-80% da pop.),"Clinvacin Harmony - Clínica de Vacinação, Pediatria Maceió (Antiga Pediatria 24h), SER IMUNE - CLÍNICA DE VACINAÇÃO",Maceió,Alagoas,456,454,433,433,470,2246,2846,3603,3127,7733,7612,6656,4855,4472,43150
+Santa Lúcia,Prioridade 1 (70-80% da pop.),"UBS Marlene Fernandes Lanverly de Melo, USF Galba Novaes",Maceió,Alagoas,415,414,402,404,432,2067,2456,2987,2702,6306,6023,5124,3658,3398,34721
+Ponta Verde,Prioridade 1 (70-80% da pop.),"Clínica de Vacinas BabyBem, DILAB LABORATORIO, Saúde Livre Vacinas, Clínica de Vacinação - Unidade Maceió Ponta Verde",Maceió,Alagoas,420,418,408,411,437,2094,2451,2952,2697,6206,5880,4966,3524,3281,34052
+Feitosa,Prioridade 1 (70-80% da pop.),USF Paulo Leal,Maceió,Alagoas,401,399,383,384,415,1982,2453,3061,2696,6531,6363,5512,3992,3688,36278
+Petrópolis,Prioridade 1 (70-80% da pop.),"Unidade de Saúde Antônio de Pádua, Unidade de Saúde da Família Joao Sampaio",Maceió,Alagoas,410,408,398,401,426,2043,2391,2877,2631,6047,5725,4832,3427,3192,33166
+Serraria,Prioridade 1 (70-80% da pop.),UBS – José Tenório,Maceió,Alagoas,367,365,355,358,381,1826,2164,2626,2380,5540,5282,4488,3200,2974,30481
+Santos Dumont,Prioridade 1 (70-80% da pop.),Unidade de Saúde Dr. João Marcário de Omena Filho,Maceió,Alagoas,351,349,340,343,365,1748,2049,2468,2254,5191,4920,4157,2951,2748,28486
+Antares,Prioridade 1 (70-80% da pop.),USF Arthur Ramos,Maceió,Alagoas,351,349,344,347,366,1757,1997,2356,2199,4909,4571,3797,2657,2488,26731
+Vergel Do Lago,Prioridade 1 (70-80% da pop.),URS Rolland Simon,Maceió,Alagoas,274,273,253,250,280,1330,1853,2469,2033,5402,5504,4956,3695,3374,30615
+Trapiche Da Barra,Prioridade 1 (70-80% da pop.),"CAIC Virgem dos Pobres, Central de Referencia de Imunobiológicos Especiais - CRIE Maceió, USF Helvio Auto",Maceió,Alagoas,260,259,244,243,267,1273,1682,2181,1847,4724,4728,4194,3092,2836,26558
+Poço,Prioridade 1 (70-80% da pop.),"Unid. de Referência em Saúde Dr. Diógenes Jucá Bernardes – II Centro, USF Reginaldo, Hospital da Mulher, Maternidade Nossa Senhora Da Guia, Maternidade Escola Santa Mônica",Maceió,Alagoas,207,206,193,192,212,1010,1349,1757,1481,3814,3830,3407,2518,2307,21472
+Barro Duro,Prioridade 1 (70-80% da pop.),"UDA Governador Divaldo Suruagy, USF Novo Mundo",Maceió,Alagoas,226,225,219,220,235,1125,1341,1634,1475,3454,3304,2816,2013,1869,19032
+Pinheiro,Prioridade 2 (10-15% da pop.),-,Maceió,Alagoas,162,162,150,148,166,788,1103,1475,1210,3232,3300,2977,2222,2029,18336
+Prado,Prioridade 2 (10-15% da pop.),USF Durval Cortez,Maceió,Alagoas,161,160,149,148,165,783,1075,1423,1180,3106,3151,2827,2102,1922,17568
+Ponta Grossa,Prioridade 2 (10-15% da pop.),UBS – PAM Dique Estrada,Maceió,Alagoas,145,144,129,126,146,690,1061,1482,1163,3297,3455,3181,2410,2188,18927
+Cruz Das Almas,Prioridade 2 (10-15% da pop.),"Unidade de Saúde da Família São Francisco de Paula - Grota do Arroz, UDA UNIT - US José Lages Filho",Maceió,Alagoas,168,167,161,162,174,832,1011,1247,1112,2649,2558,2199,1583,1466,14657
+São Jorge,Prioridade 2 (10-15% da pop.),USF José M. de Vasconcelos Neto,Maceió,Alagoas,178,177,174,176,186,891,1008,1185,1110,2465,2289,1896,1324,1241,13409
+Chã Da Jaqueira,Prioridade 2 (10-15% da pop.),USF Paraíso do Horto – AMACOPH,Maceió,Alagoas,149,148,138,136,152,723,997,1322,1094,2888,2934,2635,1960,1792,16345
+Farol,Prioridade 2 (10-15% da pop.),"USF Paulo Oliveira Costa, USF São Vicente de Paula",Maceió,Alagoas,145,144,134,132,148,703,982,1311,1077,2870,2929,2640,1969,1798,16279
+Gruta De Lourdes,Prioridade 2 (10-15% da pop.),"Drogasil - Gruta de Lourdes - Sala de vacinação, Hospital Veredas",Maceió,Alagoas,147,146,138,137,151,719,950,1232,1043,2668,2670,2368,1746,1602,14998
+Santa Amélia,Prioridade 2 (10-15% da pop.),"Posto de Saúde Walter Lima (UBS), UBS José Guedes de Farias (Zezito)",Maceió,Alagoas,157,156,151,152,163,779,941,1156,1034,2451,2360,2024,1453,1347,13546
+Bom Parto,Prioridade 2 (10-15% da pop.),UBS Geraldo Melo,Maceió,Alagoas,102,102,93,92,104,493,708,958,776,2107,2167,1966,1474,1343,11992
+Levada,Prioridade 3 (até 5% da pop.),"Ambulatório Noélia Lessa, UBS Jardim São Francisco",Maceió,Alagoas,108,108,101,101,111,529,706,920,775,1996,2005,1784,1318,1208,11242
+Ipioca,Prioridade 3 (até 5% da pop.),Unidade de Saúde da Família Dr. Jorge David Nasser,Maceió,Alagoas,110,109,106,106,114,545,660,813,726,1726,1665,1430,1028,952,9544
+Ouro Preto,Prioridade 3 (até 5% da pop.),"UBS - Maria Tereza Holanda, UBS – Ouro Preto",Maceió,Alagoas,110,109,107,108,114,548,638,766,702,1608,1520,1281,907,845,8815
+Rio Novo,Prioridade 3 (até 5% da pop.),"USF José Bernardes Neto, USF Cláudio Medeiros",Maceió,Alagoas,106,105,102,102,109,524,635,783,698,1662,1603,1377,991,918,9191
+Riacho Doce,Prioridade 3 (até 5% da pop.),USF Vanderli Maria de Andrade,Maceió,Alagoas,104,103,101,103,108,519,593,701,652,1464,1367,1138,798,747,7979
+Bebedouro,Prioridade 3 (até 5% da pop.),UBS Bebedouro,Maceió,Alagoas,84,83,77,76,85,405,573,770,628,1690,1731,1565,1170,1067,9599
+Chã De Bebedouro,Prioridade 3 (até 5% da pop.),-,Maceió,Alagoas,75,75,68,67,77,362,540,744,592,1648,1714,1568,1183,1076,9427
+Jardim Petrópolis,Prioridade 3 (até 5% da pop.),-,Maceió,Alagoas,74,74,71,71,77,367,444,547,488,1160,1119,960,690,640,6416
+Ponta Da Terra,Prioridade 3 (até 5% da pop.),UBS Oswaldo Brandão Vilela,Maceió,Alagoas,60,60,55,54,61,290,432,595,473,1316,1368,1252,944,858,7529
+Jacarecica,Prioridade 3 (até 5% da pop.),URS Maria Conceição Fonseca Paranhos,Maceió,Alagoas,69,69,65,65,71,339,430,545,473,1169,1150,1006,733,676,6520
+Canaã,Prioridade 3 (até 5% da pop.),USF São José – Canãa,Maceió,Alagoas,67,66,64,64,69,330,408,509,449,1086,1057,915,663,612,6030
+Fernão Velho,Prioridade 3 (até 5% da pop.),USF Edvaldo Silva,Maceió,Alagoas,56,55,52,52,57,272,366,479,402,1041,1048,935,692,634,5869
+Pajuçara,Prioridade 3 (até 5% da pop.),Nabuco Vacinas,Maceió,Alagoas,46,46,44,44,48,228,285,360,314,770,755,658,479,442,4290
+Mangabeiras,Prioridade 3 (até 5% da pop.),"Imunosim Clinica e Vacinas, Clinica Prevenir Vacinas",Maceió,Alagoas,44,44,41,41,45,215,282,364,310,788,786,696,512,470,4423
+Pitanguinha,Prioridade 3 (até 5% da pop.),URS Pitanguinha,Maceió,Alagoas,38,38,35,34,39,184,264,357,289,786,808,733,550,501,4472
+Pescaria,Prioridade 3 (até 5% da pop.),USF Pescaria,Maceió,Alagoas,42,42,40,41,44,209,250,307,275,650,624,534,383,355,3587
+Guaxumã,Prioridade 3 (até 5% da pop.),USF Guaxuma,Maceió,Alagoas,29,29,28,28,30,144,183,233,201,500,493,432,315,290,2791
+Mutange,Prioridade 3 (até 5% da pop.),-,Maceió,Alagoas,27,27,25,25,28,132,174,226,192,490,491,436,321,295,2756
+Pontal Da Barra,Prioridade 3 (até 5% da pop.),USF Tarcísio Palmeira,Maceió,Alagoas,27,26,25,25,27,130,170,219,187,473,471,417,306,281,2654
+Santo Amaro,Prioridade 3 (até 5% da pop.),-,Maceió,Alagoas,20,20,19,19,20,98,128,166,141,360,360,320,236,216,2025
+Jaraguá,Prioridade 3 (até 5% da pop.),UPA Jaraguá,Maceió,Alagoas,6,6,3,2,5,22,79,139,86,332,386,383,305,271,2002
+Garça Torta,Prioridade 3 (até 5% da pop.),-,Maceió,Alagoas,9,9,8,8,9,43,71,102,77,230,245,229,175,158,1331
+Centro,Prioridade 3 (até 5% da pop.),Hospital Geral Santo Antônio,Maceió,Alagoas,4,4,2,1,4,15,67,120,73,287,335,333,266,236,1732

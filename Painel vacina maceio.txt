@@ -1,0 +1,100 @@
+Painel vacina maceio
+
+
+O que foi proposto para a época:
+
+- Georreferenciamento das doses de Maceió por unidade e distrito
+- Cobertura vacinal geral e por distrito (tentativa de fazer por bairro)
+- Caracterização dos bairros prioritários para ações de vacinação por densidade populacional e faixa etária
+- Taxa de abandono de vacinação (vacinas com mais de uma dose)
+
+Mostrar painel
+
+Como se chega no painel
+
+- novo_georef = juntar as informações sumarizadas das vacinas aplicadas por unidade de saúde e distrito com georreferenciamento das unidades e distritos as quais elas pertencem (na época, do antigo SIPNI)
+   - rotina
+   - intensificação
+   - bloqueio
+   - mrv
+   - especial
+   - privado
+   - campanha
+   Atualmente os dados vem do novo SIPNI
+
+   Juntavamos os dados georreferenciados com planilha alimentada com dados do google maps coletados de forma manual
+   - Doses para georef - relacoes
+
+- Cobertura vacinal = dados fornecidos pelo próprio PNI em planilha alimentada pelo pessoal do sistema, gerando (na época manualmente):
+   - cob_geral.csv 
+   - cob_21_22.csv
+   - cob_distritos.csv
+   - cob_22_23 - dados para o mapa geral
+
+- Taxa de abandono (tx_abandono_21-22.csv)
+
+- Categorização dos bairros pela população (f5_priorizacao_bairros.csv)
+   - derivado do "Doses para georef - pop bairro.csv"
+
+Mostrando cada um dos códigos e csvs
+ - novo_georef.R
+ - dados antigos e novos do SIPNI
+ - Planilha que informa as coberturas
+ - cobs[]
+ - doses rotina para tx abandono e csv
+ - f5_priorizacao
+
+
+Mostrar depois o código do painel
+ - Setup
+ - Priorização dos bairros
+ - Cobertura
+ - Tx abandono
+ - Distritos com cob
+ - Outros estabelecimentos
+
+Mostrar deploy_dash
+
+
+Problemas encontrados para atualização
+
+ - Georreferenciamento das unidades
+      Novas unidades surgem e coletar as informações delas pelo google maps o tempo todo seria inviável. Juntar as informações de georreferenciamento das unidades seria melhor pelo elasticnes, que já tem esses dados
+
+      No elasticnes não tem a informação do distrito, então teria que fazer um de para da unidade ou do bairro para o distrito, porem os nomes dos bairros no cnes não estão padronizados.
+
+      As informações no novo SIPNI possuem dicionário de dados novos, então precisa reconstruir o código do georreferenciamento usando o nome das variáveis novas
+
+      A densidade de doses no mapa mudou bastante, e é necessário mudar a forma de apresentação da intensidade de doses por local de vacinação (estudar forma padronizada de fazer isso: mudança no fator de multiplicação do raio?)
+
+      Baixar shape dos bairros de Maceió e deixar o arquivo dentro do projeto (no código atual, ele sempre faz o download toda vez que roda com base nos dados do IPEA - geobr)
+
+      Manter a plataforma r - flexdashboard - shinyapps ou mudar para outra, ou até de linguagem?
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
