@@ -1,0 +1,177 @@
+ano,ds,Vacinas,faixa,Nº Doses,Cob,lat,long,text
+2022,1º distrito,BCG (DU),<1 ano,71,40.34,-9.65818321477812,-35.7119414147155,BCG (DU)  - Nº de doses:  71 . Cob(%):  40.34
+2022,1º distrito,Hepatite B (D),<1 ano,32,18.18,-9.65818321477812,-35.7119414147155,Hepatite B (D)  - Nº de doses:  32 . Cob(%):  18.18
+2022,1º distrito,Pentavalente (D3),<1 ano,102,57.95,-9.65818321477812,-35.7119414147155,Pentavalente (D3)  - Nº de doses:  102 . Cob(%):  57.95
+2022,1º distrito,Pneumocócica 10 (D2),<1 ano,104,59.09,-9.65818321477812,-35.7119414147155,Pneumocócica 10 (D2)  - Nº de doses:  104 . Cob(%):  59.09
+2022,1º distrito,Poliomielite (D3),<1 ano,100,56.82,-9.65818321477812,-35.7119414147155,Poliomielite (D3)  - Nº de doses:  100 . Cob(%):  56.82
+2022,1º distrito,Rotavírus (D2),<1 ano,99,56.25,-9.65818321477812,-35.7119414147155,Rotavírus (D2)  - Nº de doses:  99 . Cob(%):  56.25
+2022,1º distrito,Meningocócica C (D2),<1 ano,107,60.8,-9.65818321477812,-35.7119414147155,Meningocócica C (D2)  - Nº de doses:  107 . Cob(%):  60.8
+2022,1º distrito,Tríplice Viral (D1),1 ano,104,59.43,-9.65818321477812,-35.7119414147155,Tríplice Viral (D1)  - Nº de doses:  104 . Cob(%):  59.43
+2022,2º distrito,BCG (DU),<1 ano,1226,125.23,-9.67044839354922,-35.7567317116915,BCG (DU)  - Nº de doses:  1226 . Cob(%):  125.23
+2022,2º distrito,Hepatite B (D),<1 ano,961,98.16,-9.67044839354922,-35.7567317116915,Hepatite B (D)  - Nº de doses:  961 . Cob(%):  98.16
+2022,2º distrito,Pentavalente (D3),<1 ano,873,89.17,-9.67044839354922,-35.7567317116915,Pentavalente (D3)  - Nº de doses:  873 . Cob(%):  89.17
+2022,2º distrito,Pneumocócica 10 (D2),<1 ano,1074,109.7,-9.67044839354922,-35.7567317116915,Pneumocócica 10 (D2)  - Nº de doses:  1074 . Cob(%):  109.7
+2022,2º distrito,Poliomielite (D3),<1 ano,883,90.19,-9.67044839354922,-35.7567317116915,Poliomielite (D3)  - Nº de doses:  883 . Cob(%):  90.19
+2022,2º distrito,Rotavírus (D2),<1 ano,1039,106.13,-9.67044839354922,-35.7567317116915,Rotavírus (D2)  - Nº de doses:  1039 . Cob(%):  106.13
+2022,2º distrito,Meningocócica C (D2),<1 ano,997,101.84,-9.67044839354922,-35.7567317116915,Meningocócica C (D2)  - Nº de doses:  997 . Cob(%):  101.84
+2022,2º distrito,Tríplice Viral (D1),1 ano,1184,121.44,-9.67044839354922,-35.7567317116915,Tríplice Viral (D1)  - Nº de doses:  1184 . Cob(%):  121.44
+2022,3º distrito,BCG (DU),<1 ano,312,40.94,-9.62671051758566,-35.7364000727441,BCG (DU)  - Nº de doses:  312 . Cob(%):  40.94
+2022,3º distrito,Hepatite B (D),<1 ano,312,40.94,-9.62671051758566,-35.7364000727441,Hepatite B (D)  - Nº de doses:  312 . Cob(%):  40.94
+2022,3º distrito,Pentavalente (D3),<1 ano,593,77.82,-9.62671051758566,-35.7364000727441,Pentavalente (D3)  - Nº de doses:  593 . Cob(%):  77.82
+2022,3º distrito,Pneumocócica 10 (D2),<1 ano,643,84.38,-9.62671051758566,-35.7364000727441,Pneumocócica 10 (D2)  - Nº de doses:  643 . Cob(%):  84.38
+2022,3º distrito,Poliomielite (D3),<1 ano,582,76.38,-9.62671051758566,-35.7364000727441,Poliomielite (D3)  - Nº de doses:  582 . Cob(%):  76.38
+2022,3º distrito,Rotavírus (D2),<1 ano,602,79,-9.62671051758566,-35.7364000727441,Rotavírus (D2)  - Nº de doses:  602 . Cob(%):  79
+2022,3º distrito,Meningocócica C (D2),<1 ano,564,74.02,-9.62671051758566,-35.7364000727441,Meningocócica C (D2)  - Nº de doses:  564 . Cob(%):  74.02
+2022,3º distrito,Tríplice Viral (D1),1 ano,743,97.89,-9.62671051758566,-35.7364000727441,Tríplice Viral (D1)  - Nº de doses:  743 . Cob(%):  97.89
+2022,4º distrito,BCG (DU),<1 ano,375,32.19,-9.61163130371549,-35.7541219794105,BCG (DU)  - Nº de doses:  375 . Cob(%):  32.19
+2022,4º distrito,Hepatite B (D),<1 ano,335,28.76,-9.61163130371549,-35.7541219794105,Hepatite B (D)  - Nº de doses:  335 . Cob(%):  28.76
+2022,4º distrito,Pentavalente (D3),<1 ano,665,57.08,-9.61163130371549,-35.7541219794105,Pentavalente (D3)  - Nº de doses:  665 . Cob(%):  57.08
+2022,4º distrito,Pneumocócica 10 (D2),<1 ano,777,66.7,-9.61163130371549,-35.7541219794105,Pneumocócica 10 (D2)  - Nº de doses:  777 . Cob(%):  66.7
+2022,4º distrito,Poliomielite (D3),<1 ano,688,59.06,-9.61163130371549,-35.7541219794105,Poliomielite (D3)  - Nº de doses:  688 . Cob(%):  59.06
+2022,4º distrito,Rotavírus (D2),<1 ano,760,65.24,-9.61163130371549,-35.7541219794105,Rotavírus (D2)  - Nº de doses:  760 . Cob(%):  65.24
+2022,4º distrito,Meningocócica C (D2),<1 ano,718,61.63,-9.61163130371549,-35.7541219794105,Meningocócica C (D2)  - Nº de doses:  718 . Cob(%):  61.63
+2022,4º distrito,Tríplice Viral (D1),1 ano,749,64.57,-9.61163130371549,-35.7541219794105,Tríplice Viral (D1)  - Nº de doses:  749 . Cob(%):  64.57
+2022,5º distrito,BCG (DU),<1 ano,631,28.91,-9.61665778318164,-35.71188072318,BCG (DU)  - Nº de doses:  631 . Cob(%):  28.91
+2022,5º distrito,Hepatite B (D),<1 ano,614,28.13,-9.61665778318164,-35.71188072318,Hepatite B (D)  - Nº de doses:  614 . Cob(%):  28.13
+2022,5º distrito,Pentavalente (D3),<1 ano,1462,66.97,-9.61665778318164,-35.71188072318,Pentavalente (D3)  - Nº de doses:  1462 . Cob(%):  66.97
+2022,5º distrito,Pneumocócica 10 (D2),<1 ano,1662,76.13,-9.61665778318164,-35.71188072318,Pneumocócica 10 (D2)  - Nº de doses:  1662 . Cob(%):  76.13
+2022,5º distrito,Poliomielite (D3),<1 ano,1463,67.02,-9.61665778318164,-35.71188072318,Poliomielite (D3)  - Nº de doses:  1463 . Cob(%):  67.02
+2022,5º distrito,Rotavírus (D2),<1 ano,1558,71.37,-9.61665778318164,-35.71188072318,Rotavírus (D2)  - Nº de doses:  1558 . Cob(%):  71.37
+2022,5º distrito,Meningocócica C (D2),<1 ano,1538,70.45,-9.61665778318164,-35.71188072318,Meningocócica C (D2)  - Nº de doses:  1538 . Cob(%):  70.45
+2022,5º distrito,Tríplice Viral (D1),1 ano,1097,50.48,-9.61665778318164,-35.71188072318,Tríplice Viral (D1)  - Nº de doses:  1097 . Cob(%):  50.48
+2022,6º distrito,BCG (DU),<1 ano,1731,104.72,-9.56094347009143,-35.735489701027,BCG (DU)  - Nº de doses:  1731 . Cob(%):  104.72
+2022,6º distrito,Hepatite B (D),<1 ano,1224,74.05,-9.56094347009143,-35.735489701027,Hepatite B (D)  - Nº de doses:  1224 . Cob(%):  74.05
+2022,6º distrito,Pentavalente (D3),<1 ano,1581,95.64,-9.56094347009143,-35.735489701027,Pentavalente (D3)  - Nº de doses:  1581 . Cob(%):  95.64
+2022,6º distrito,Pneumocócica 10 (D2),<1 ano,1730,104.66,-9.56094347009143,-35.735489701027,Pneumocócica 10 (D2)  - Nº de doses:  1730 . Cob(%):  104.66
+2022,6º distrito,Poliomielite (D3),<1 ano,1618,97.88,-9.56094347009143,-35.735489701027,Poliomielite (D3)  - Nº de doses:  1618 . Cob(%):  97.88
+2022,6º distrito,Rotavírus (D2),<1 ano,1647,99.64,-9.56094347009143,-35.735489701027,Rotavírus (D2)  - Nº de doses:  1647 . Cob(%):  99.64
+2022,6º distrito,Meningocócica C (D2),<1 ano,1676,101.39,-9.56094347009143,-35.735489701027,Meningocócica C (D2)  - Nº de doses:  1676 . Cob(%):  101.39
+2022,6º distrito,Tríplice Viral (D1),1 ano,1316,80,-9.56094347009143,-35.735489701027,Tríplice Viral (D1)  - Nº de doses:  1316 . Cob(%):  80
+2022,7º distrito,BCG (DU),<1 ano,3893,113.83,-9.56004574226845,-35.7672920270546,BCG (DU)  - Nº de doses:  3893 . Cob(%):  113.83
+2022,7º distrito,Hepatite B (D),<1 ano,3366,98.42,-9.56004574226845,-35.7672920270546,Hepatite B (D)  - Nº de doses:  3366 . Cob(%):  98.42
+2022,7º distrito,Pentavalente (D3),<1 ano,2944,86.08,-9.56004574226845,-35.7672920270546,Pentavalente (D3)  - Nº de doses:  2944 . Cob(%):  86.08
+2022,7º distrito,Pneumocócica 10 (D2),<1 ano,3254,95.15,-9.56004574226845,-35.7672920270546,Pneumocócica 10 (D2)  - Nº de doses:  3254 . Cob(%):  95.15
+2022,7º distrito,Poliomielite (D3),<1 ano,2932,85.73,-9.56004574226845,-35.7672920270546,Poliomielite (D3)  - Nº de doses:  2932 . Cob(%):  85.73
+2022,7º distrito,Rotavírus (D2),<1 ano,3298,96.43,-9.56004574226845,-35.7672920270546,Rotavírus (D2)  - Nº de doses:  3298 . Cob(%):  96.43
+2022,7º distrito,Meningocócica C (D2),<1 ano,3146,91.99,-9.56004574226845,-35.7672920270546,Meningocócica C (D2)  - Nº de doses:  3146 . Cob(%):  91.99
+2022,7º distrito,Tríplice Viral (D1),1 ano,3578,105.08,-9.56004574226845,-35.7672920270546,Tríplice Viral (D1)  - Nº de doses:  3578 . Cob(%):  105.08
+2022,8º distrito,BCG (DU),<1 ano,111,20.94,-9.58031810962297,-35.6594764233114,BCG (DU)  - Nº de doses:  111 . Cob(%):  20.94
+2022,8º distrito,Hepatite B (D),<1 ano,113,21.32,-9.58031810962297,-35.6594764233114,Hepatite B (D)  - Nº de doses:  113 . Cob(%):  21.32
+2022,8º distrito,Pentavalente (D3),<1 ano,345,65.09,-9.58031810962297,-35.6594764233114,Pentavalente (D3)  - Nº de doses:  345 . Cob(%):  65.09
+2022,8º distrito,Pneumocócica 10 (D2),<1 ano,384,72.45,-9.58031810962297,-35.6594764233114,Pneumocócica 10 (D2)  - Nº de doses:  384 . Cob(%):  72.45
+2022,8º distrito,Poliomielite (D3),<1 ano,360,67.92,-9.58031810962297,-35.6594764233114,Poliomielite (D3)  - Nº de doses:  360 . Cob(%):  67.92
+2022,8º distrito,Rotavírus (D2),<1 ano,378,71.32,-9.58031810962297,-35.6594764233114,Rotavírus (D2)  - Nº de doses:  378 . Cob(%):  71.32
+2022,8º distrito,Meningocócica C (D2),<1 ano,332,62.64,-9.58031810962297,-35.6594764233114,Meningocócica C (D2)  - Nº de doses:  332 . Cob(%):  62.64
+2022,8º distrito,Tríplice Viral (D1),1 ano,415,78.6,-9.58031810962297,-35.6594764233114,Tríplice Viral (D1)  - Nº de doses:  415 . Cob(%):  78.6
+2023,1º distrito,BCG (DU),<1 ano,1579,156.47,-9.65818321477812,-35.7119414147155,BCG (DU) - <1 ano - Nº de doses: 1579 - Cob(%): 156.47
+2023,1º distrito,Hepatite B (D),<1 ano,1145,113.46,-9.65818321477812,-35.7119414147155,Hepatite B (D) - <1 ano - Nº de doses: 1145 - Cob(%): 113.46
+2023,1º distrito,Pentavalente (D3),<1 ano,517,51.23,-9.65818321477812,-35.7119414147155,Pentavalente (D3) - <1 ano - Nº de doses: 517 - Cob(%): 51.23
+2023,1º distrito,Pneumocócica 10 (D2),<1 ano,581,57.57,-9.65818321477812,-35.7119414147155,Pneumocócica 10 (D2) - <1 ano - Nº de doses: 581 - Cob(%): 57.57
+2023,1º distrito,Poliomielite (D3),<1 ano,513,50.83,-9.65818321477812,-35.7119414147155,Poliomielite (D3) - <1 ano - Nº de doses: 513 - Cob(%): 50.83
+2023,1º distrito,Rotavírus (D2),<1 ano,623,61.73,-9.65818321477812,-35.7119414147155,Rotavírus (D2) - <1 ano - Nº de doses: 623 - Cob(%): 61.73
+2023,1º distrito,Meningocócica C (D2),<1 ano,564,55.89,-9.65818321477812,-35.7119414147155,Meningocócica C (D2) - <1 ano - Nº de doses: 564 - Cob(%): 55.89
+2023,1º distrito,Febre amarela (D1),<1 ano,519,51.43,-9.65818321477812,-35.7119414147155,Febre amarela (D1) - <1 ano - Nº de doses: 519 - Cob(%): 51.43
+2023,1º distrito,Tríplice Viral (D1),1 ano,549,54.63,-9.65818321477812,-35.7119414147155,Tríplice Viral (D1) - 1 ano - Nº de doses: 549 - Cob(%): 54.63
+2023,1º distrito,Poliomielite Oral (R1),1 ano,608,60.50,-9.65818321477812,-35.7119414147155,Poliomielite Oral (R1) - 1 ano - Nº de doses: 608 - Cob(%): 60.50
+2023,1º distrito,DTP (R1),1 ano,569,56.62,-9.65818321477812,-35.7119414147155,DTP (R1) - 1 ano - Nº de doses: 569 - Cob(%): 56.62
+2023,1º distrito,Pneumocócica 10 (REF),1 ano,672,66.87,-9.65818321477812,-35.7119414147155,Pneumocócica 10 (REF) - 1 ano - Nº de doses: 672 - Cob(%): 66.87
+2023,1º distrito,Meningocócica C (REF),1 ano,609,60.60,-9.65818321477812,-35.7119414147155,Meningocócica C (REF) - 1 ano - Nº de doses: 609 - Cob(%): 60.60
+2023,1º distrito,Hepatite A (DU),1 ano,685,68.16,-9.65818321477812,-35.7119414147155,Hepatite A (DU) - 1 ano - Nº de doses: 685 - Cob(%): 68.16
+2023,2º distrito,BCG (DU),<1 ano,865,113.07,-9.67044839354922,-35.7567317116915,BCG (DU) - <1 ano - Nº de doses: 865 - Cob(%): 113.07
+2023,2º distrito,Hepatite B (D),<1 ano,639,83.53,-9.67044839354922,-35.7567317116915,Hepatite B (D) - <1 ano - Nº de doses: 639 - Cob(%): 83.53
+2023,2º distrito,Pentavalente (D3),<1 ano,797,104.18,-9.67044839354922,-35.7567317116915,Pentavalente (D3) - <1 ano - Nº de doses: 797 - Cob(%): 104.18
+2023,2º distrito,Pneumocócica 10 (D2),<1 ano,1027,134.25,-9.67044839354922,-35.7567317116915,Pneumocócica 10 (D2) - <1 ano - Nº de doses: 1027 - Cob(%): 134.25
+2023,2º distrito,Poliomielite (D3),<1 ano,799,104.44,-9.67044839354922,-35.7567317116915,Poliomielite (D3) - <1 ano - Nº de doses: 799 - Cob(%): 104.44
+2023,2º distrito,Rotavírus (D2),<1 ano,929,121.44,-9.67044839354922,-35.7567317116915,Rotavírus (D2) - <1 ano - Nº de doses: 929 - Cob(%): 121.44
+2023,2º distrito,Meningocócica C (D2),<1 ano,934,122.09,-9.67044839354922,-35.7567317116915,Meningocócica C (D2) - <1 ano - Nº de doses: 934 - Cob(%): 122.09
+2023,2º distrito,Febre amarela (D1),<1 ano,674,88.10,-9.67044839354922,-35.7567317116915,Febre amarela (D1) - <1 ano - Nº de doses: 674 - Cob(%): 88.10
+2023,2º distrito,Tríplice Viral (D1),1 ano,1058,138.75,-9.67044839354922,-35.7567317116915,Tríplice Viral (D1) - 1 ano - Nº de doses: 1058 - Cob(%): 138.75
+2023,2º distrito,Poliomielite Oral (R1),1 ano,798,104.66,-9.67044839354922,-35.7567317116915,Poliomielite Oral (R1) - 1 ano - Nº de doses: 798 - Cob(%): 104.66
+2023,2º distrito,DTP (R1),1 ano,973,127.61,-9.67044839354922,-35.7567317116915,DTP (R1) - 1 ano - Nº de doses: 973 - Cob(%): 127.61
+2023,2º distrito,Pneumocócica 10 (REF),1 ano,1064,139.54,-9.67044839354922,-35.7567317116915,Pneumocócica 10 (REF) - 1 ano - Nº de doses: 1064 - Cob(%): 139.54
+2023,2º distrito,Meningocócica C (REF),1 ano,1081,141.77,-9.67044839354922,-35.7567317116915,Meningocócica C (REF) - 1 ano - Nº de doses: 1081 - Cob(%): 141.77
+2023,2º distrito,Hepatite A (DU),1 ano,944,123.80,-9.67044839354922,-35.7567317116915,Hepatite A (DU) - 1 ano - Nº de doses: 944 - Cob(%): 123.80
+2023,3º distrito,BCG (DU),<1 ano,0,0.00,-9.62671051758566,-35.7364000727441,BCG (DU) - <1 ano - Nº de doses: 0 - Cob(%): 0.00
+2023,3º distrito,Hepatite B (D),<1 ano,35,5.73,-9.62671051758566,-35.7364000727441,Hepatite B (D) - <1 ano - Nº de doses: 35 - Cob(%): 5.73
+2023,3º distrito,Pentavalente (D3),<1 ano,438,71.71,-9.62671051758566,-35.7364000727441,Pentavalente (D3) - <1 ano - Nº de doses: 438 - Cob(%): 71.71
+2023,3º distrito,Pneumocócica 10 (D2),<1 ano,430,70.40,-9.62671051758566,-35.7364000727441,Pneumocócica 10 (D2) - <1 ano - Nº de doses: 430 - Cob(%): 70.40
+2023,3º distrito,Poliomielite (D3),<1 ano,438,71.71,-9.62671051758566,-35.7364000727441,Poliomielite (D3) - <1 ano - Nº de doses: 438 - Cob(%): 71.71
+2023,3º distrito,Rotavírus (D2),<1 ano,427,69.90,-9.62671051758566,-35.7364000727441,Rotavírus (D2) - <1 ano - Nº de doses: 427 - Cob(%): 69.90
+2023,3º distrito,Meningocócica C (D2),<1 ano,425,69.58,-9.62671051758566,-35.7364000727441,Meningocócica C (D2) - <1 ano - Nº de doses: 425 - Cob(%): 69.58
+2023,3º distrito,Febre amarela (D1),<1 ano,348,56.97,-9.62671051758566,-35.7364000727441,Febre amarela (D1) - <1 ano - Nº de doses: 348 - Cob(%): 56.97
+2023,3º distrito,Tríplice Viral (D1),1 ano,484,79.56,-9.62671051758566,-35.7364000727441,Tríplice Viral (D1) - 1 ano - Nº de doses: 484 - Cob(%): 79.56
+2023,3º distrito,Poliomielite Oral (R1),1 ano,473,77.75,-9.62671051758566,-35.7364000727441,Poliomielite Oral (R1) - 1 ano - Nº de doses: 473 - Cob(%): 77.75
+2023,3º distrito,DTP (R1),1 ano,464,76.27,-9.62671051758566,-35.7364000727441,DTP (R1) - 1 ano - Nº de doses: 464 - Cob(%): 76.27
+2023,3º distrito,Pneumocócica 10 (REF),1 ano,492,80.88,-9.62671051758566,-35.7364000727441,Pneumocócica 10 (REF) - 1 ano - Nº de doses: 492 - Cob(%): 80.88
+2023,3º distrito,Meningocócica C (REF),1 ano,476,78.25,-9.62671051758566,-35.7364000727441,Meningocócica C (REF) - 1 ano - Nº de doses: 476 - Cob(%): 78.25
+2023,3º distrito,Hepatite A (DU),1 ano,415,68.22,-9.62671051758566,-35.7364000727441,Hepatite A (DU) - 1 ano - Nº de doses: 415 - Cob(%): 68.22
+2023,4º distrito,BCG (DU),<1 ano,1,0.10,-9.61163130371549,-35.7541219794105,BCG (DU) - <1 ano - Nº de doses: 1 - Cob(%): 0.10
+2023,4º distrito,Hepatite B (D),<1 ano,40,4.12,-9.61163130371549,-35.7541219794105,Hepatite B (D) - <1 ano - Nº de doses: 40 - Cob(%): 4.12
+2023,4º distrito,Pentavalente (D3),<1 ano,740,76.22,-9.61163130371549,-35.7541219794105,Pentavalente (D3) - <1 ano - Nº de doses: 740 - Cob(%): 76.22
+2023,4º distrito,Pneumocócica 10 (D2),<1 ano,840,86.52,-9.61163130371549,-35.7541219794105,Pneumocócica 10 (D2) - <1 ano - Nº de doses: 840 - Cob(%): 86.52
+2023,4º distrito,Poliomielite (D3),<1 ano,757,77.97,-9.61163130371549,-35.7541219794105,Poliomielite (D3) - <1 ano - Nº de doses: 757 - Cob(%): 77.97
+2023,4º distrito,Rotavírus (D2),<1 ano,771,79.42,-9.61163130371549,-35.7541219794105,Rotavírus (D2) - <1 ano - Nº de doses: 771 - Cob(%): 79.42
+2023,4º distrito,Meningocócica C (D2),<1 ano,1062,109.39,-9.61163130371549,-35.7541219794105,Meningocócica C (D2) - <1 ano - Nº de doses: 1062 - Cob(%): 109.39
+2023,4º distrito,Febre amarela (D1),<1 ano,608,62.63,-9.61163130371549,-35.7541219794105,Febre amarela (D1) - <1 ano - Nº de doses: 608 - Cob(%): 62.63
+2023,4º distrito,Tríplice Viral (D1),1 ano,894,94.85,-9.61163130371549,-35.7541219794105,Tríplice Viral (D1) - 1 ano - Nº de doses: 894 - Cob(%): 94.85
+2023,4º distrito,Poliomielite Oral (R1),1 ano,704,74.69,-9.61163130371549,-35.7541219794105,Poliomielite Oral (R1) - 1 ano - Nº de doses: 704 - Cob(%): 74.69
+2023,4º distrito,DTP (R1),1 ano,693,73.53,-9.61163130371549,-35.7541219794105,DTP (R1) - 1 ano - Nº de doses: 693 - Cob(%): 73.53
+2023,4º distrito,Pneumocócica 10 (REF),1 ano,810,85.94,-9.61163130371549,-35.7541219794105,Pneumocócica 10 (REF) - 1 ano - Nº de doses: 810 - Cob(%): 85.94
+2023,4º distrito,Meningocócica C (REF),1 ano,811,86.05,-9.61163130371549,-35.7541219794105,Meningocócica C (REF) - 1 ano - Nº de doses: 811 - Cob(%): 86.05
+2023,4º distrito,Hepatite A (DU),1 ano,768,81.49,-9.61163130371549,-35.7541219794105,Hepatite A (DU) - 1 ano - Nº de doses: 768 - Cob(%): 81.49
+2023,5º distrito,BCG (DU),<1 ano,0,0.00,-9.61665778318164,-35.71188072318,BCG (DU) - <1 ano - Nº de doses: 0 - Cob(%): 0.00
+2023,5º distrito,Hepatite B (D),<1 ano,61,3.39,-9.61665778318164,-35.71188072318,Hepatite B (D) - <1 ano - Nº de doses: 61 - Cob(%): 3.39
+2023,5º distrito,Pentavalente (D3),<1 ano,1218,67.70,-9.61665778318164,-35.71188072318,Pentavalente (D3) - <1 ano - Nº de doses: 1218 - Cob(%): 67.70
+2023,5º distrito,Pneumocócica 10 (D2),<1 ano,1435,79.76,-9.61665778318164,-35.71188072318,Pneumocócica 10 (D2) - <1 ano - Nº de doses: 1435 - Cob(%): 79.76
+2023,5º distrito,Poliomielite (D3),<1 ano,1224,68.03,-9.61665778318164,-35.71188072318,Poliomielite (D3) - <1 ano - Nº de doses: 1224 - Cob(%): 68.03
+2023,5º distrito,Rotavírus (D2),<1 ano,1340,74.48,-9.61665778318164,-35.71188072318,Rotavírus (D2) - <1 ano - Nº de doses: 1340 - Cob(%): 74.48
+2023,5º distrito,Meningocócica C (D2),<1 ano,1308,72.70,-9.61665778318164,-35.71188072318,Meningocócica C (D2) - <1 ano - Nº de doses: 1308 - Cob(%): 72.70
+2023,5º distrito,Febre amarela (D1),<1 ano,1072,59.58,-9.61665778318164,-35.71188072318,Febre amarela (D1) - <1 ano - Nº de doses: 1072 - Cob(%): 59.58
+2023,5º distrito,Tríplice Viral (D1),1 ano,1400,78.14,-9.61665778318164,-35.71188072318,Tríplice Viral (D1) - 1 ano - Nº de doses: 1400 - Cob(%): 78.14
+2023,5º distrito,Poliomielite Oral (R1),1 ano,1272,71.00,-9.61665778318164,-35.71188072318,Poliomielite Oral (R1) - 1 ano - Nº de doses: 1272 - Cob(%): 71.00
+2023,5º distrito,DTP (R1),1 ano,1299,72.50,-9.61665778318164,-35.71188072318,DTP (R1) - 1 ano - Nº de doses: 1299 - Cob(%): 72.50
+2023,5º distrito,Pneumocócica 10 (REF),1 ano,1422,79.37,-9.61665778318164,-35.71188072318,Pneumocócica 10 (REF) - 1 ano - Nº de doses: 1422 - Cob(%): 79.37
+2023,5º distrito,Meningocócica C (REF),1 ano,1395,77.86,-9.61665778318164,-35.71188072318,Meningocócica C (REF) - 1 ano - Nº de doses: 1395 - Cob(%): 77.86
+2023,5º distrito,Hepatite A (DU),1 ano,1425,79.53,-9.61665778318164,-35.71188072318,Hepatite A (DU) - 1 ano - Nº de doses: 1425 - Cob(%): 79.53
+2023,6º distrito,BCG (DU),<1 ano,900,65.18,-9.56094347009143,-35.735489701027,BCG (DU) - <1 ano - Nº de doses: 900 - Cob(%): 65.18
+2023,6º distrito,Hepatite B (D),<1 ano,589,42.66,-9.56094347009143,-35.735489701027,Hepatite B (D) - <1 ano - Nº de doses: 589 - Cob(%): 42.66
+2023,6º distrito,Pentavalente (D3),<1 ano,1193,86.40,-9.56094347009143,-35.735489701027,Pentavalente (D3) - <1 ano - Nº de doses: 1193 - Cob(%): 86.40
+2023,6º distrito,Pneumocócica 10 (D2),<1 ano,1389,100.59,-9.56094347009143,-35.735489701027,Pneumocócica 10 (D2) - <1 ano - Nº de doses: 1389 - Cob(%): 100.59
+2023,6º distrito,Poliomielite (D3),<1 ano,1210,87.63,-9.56094347009143,-35.735489701027,Poliomielite (D3) - <1 ano - Nº de doses: 1210 - Cob(%): 87.63
+2023,6º distrito,Rotavírus (D2),<1 ano,1306,94.58,-9.56094347009143,-35.735489701027,Rotavírus (D2) - <1 ano - Nº de doses: 1306 - Cob(%): 94.58
+2023,6º distrito,Meningocócica C (D2),<1 ano,1333,96.54,-9.56094347009143,-35.735489701027,Meningocócica C (D2) - <1 ano - Nº de doses: 1333 - Cob(%): 96.54
+2023,6º distrito,Febre amarela (D1),<1 ano,1124,81.40,-9.56094347009143,-35.735489701027,Febre amarela (D1) - <1 ano - Nº de doses: 1124 - Cob(%): 81.40
+2023,6º distrito,Tríplice Viral (D1),1 ano,1517,110.33,-9.56094347009143,-35.735489701027,Tríplice Viral (D1) - 1 ano - Nº de doses: 1517 - Cob(%): 110.33
+2023,6º distrito,Poliomielite Oral (R1),1 ano,1316,95.71,-9.56094347009143,-35.735489701027,Poliomielite Oral (R1) - 1 ano - Nº de doses: 1316 - Cob(%): 95.71
+2023,6º distrito,DTP (R1),1 ano,1289,93.75,-9.56094347009143,-35.735489701027,DTP (R1) - 1 ano - Nº de doses: 1289 - Cob(%): 93.75
+2023,6º distrito,Pneumocócica 10 (REF),1 ano,1392,101.24,-9.56094347009143,-35.735489701027,Pneumocócica 10 (REF) - 1 ano - Nº de doses: 1392 - Cob(%): 101.24
+2023,6º distrito,Meningocócica C (REF),1 ano,1396,101.53,-9.56094347009143,-35.735489701027,Meningocócica C (REF) - 1 ano - Nº de doses: 1396 - Cob(%): 101.53
+2023,6º distrito,Hepatite A (DU),1 ano,1411,102.62,-9.56094347009143,-35.735489701027,Hepatite A (DU) - 1 ano - Nº de doses: 1411 - Cob(%): 102.62
+2023,7º distrito,BCG (DU),<1 ano,2322,81.86,-9.56004574226845,-35.7672920270546,BCG (DU) - <1 ano - Nº de doses: 2322 - Cob(%): 81.86
+2023,7º distrito,Hepatite B (D),<1 ano,1833,64.62,-9.56004574226845,-35.7672920270546,Hepatite B (D) - <1 ano - Nº de doses: 1833 - Cob(%): 64.62
+2023,7º distrito,Pentavalente (D3),<1 ano,2490,87.78,-9.56004574226845,-35.7672920270546,Pentavalente (D3) - <1 ano - Nº de doses: 2490 - Cob(%): 87.78
+2023,7º distrito,Pneumocócica 10 (D2),<1 ano,2801,98.74,-9.56004574226845,-35.7672920270546,Pneumocócica 10 (D2) - <1 ano - Nº de doses: 2801 - Cob(%): 98.74
+2023,7º distrito,Poliomielite (D3),<1 ano,2517,88.73,-9.56004574226845,-35.7672920270546,Poliomielite (D3) - <1 ano - Nº de doses: 2517 - Cob(%): 88.73
+2023,7º distrito,Rotavírus (D2),<1 ano,2611,92.04,-9.56004574226845,-35.7672920270546,Rotavírus (D2) - <1 ano - Nº de doses: 2611 - Cob(%): 92.04
+2023,7º distrito,Meningocócica C (D2),<1 ano,2587,91.20,-9.56004574226845,-35.7672920270546,Meningocócica C (D2) - <1 ano - Nº de doses: 2587 - Cob(%): 91.20
+2023,7º distrito,Febre amarela (D1),<1 ano,2104,74.17,-9.56004574226845,-35.7672920270546,Febre amarela (D1) - <1 ano - Nº de doses: 2104 - Cob(%): 74.17
+2023,7º distrito,Tríplice Viral (D1),1 ano,2826,100.09,-9.56004574226845,-35.7672920270546,Tríplice Viral (D1) - 1 ano - Nº de doses: 2826 - Cob(%): 100.09
+2023,7º distrito,Poliomielite Oral (R1),1 ano,2516,89.11,-9.56004574226845,-35.7672920270546,Poliomielite Oral (R1) - 1 ano - Nº de doses: 2516 - Cob(%): 89.11
+2023,7º distrito,DTP (R1),1 ano,2568,90.96,-9.56004574226845,-35.7672920270546,DTP (R1) - 1 ano - Nº de doses: 2568 - Cob(%): 90.96
+2023,7º distrito,Pneumocócica 10 (REF),1 ano,2806,99.39,-9.56004574226845,-35.7672920270546,Pneumocócica 10 (REF) - 1 ano - Nº de doses: 2806 - Cob(%): 99.39
+2023,7º distrito,Meningocócica C (REF),1 ano,2841,100.63,-9.56004574226845,-35.7672920270546,Meningocócica C (REF) - 1 ano - Nº de doses: 2841 - Cob(%): 100.63
+2023,7º distrito,Hepatite A (DU),1 ano,2683,95.03,-9.56004574226845,-35.7672920270546,Hepatite A (DU) - 1 ano - Nº de doses: 2683 - Cob(%): 95.03
+2023,8º distrito,BCG (DU),<1 ano,0,0.00,-9.58031810962297,-35.6594764233114,BCG (DU) - <1 ano - Nº de doses: 0 - Cob(%): 0.00
+2023,8º distrito,Hepatite B (D),<1 ano,47,10.68,-9.58031810962297,-35.6594764233114,Hepatite B (D) - <1 ano - Nº de doses: 47 - Cob(%): 10.68
+2023,8º distrito,Pentavalente (D3),<1 ano,318,72.27,-9.58031810962297,-35.6594764233114,Pentavalente (D3) - <1 ano - Nº de doses: 318 - Cob(%): 72.27
+2023,8º distrito,Pneumocócica 10 (D2),<1 ano,371,84.32,-9.58031810962297,-35.6594764233114,Pneumocócica 10 (D2) - <1 ano - Nº de doses: 371 - Cob(%): 84.32
+2023,8º distrito,Poliomielite (D3),<1 ano,328,74.55,-9.58031810962297,-35.6594764233114,Poliomielite (D3) - <1 ano - Nº de doses: 328 - Cob(%): 74.55
+2023,8º distrito,Rotavírus (D2),<1 ano,361,82.05,-9.58031810962297,-35.6594764233114,Rotavírus (D2) - <1 ano - Nº de doses: 361 - Cob(%): 82.05
+2023,8º distrito,Meningocócica C (D2),<1 ano,358,81.36,-9.58031810962297,-35.6594764233114,Meningocócica C (D2) - <1 ano - Nº de doses: 358 - Cob(%): 81.36
+2023,8º distrito,Febre amarela (D1),<1 ano,248,56.36,-9.58031810962297,-35.6594764233114,Febre amarela (D1) - <1 ano - Nº de doses: 248 - Cob(%): 56.36
+2023,8º distrito,Tríplice Viral (D1),1 ano,372,85.03,-9.58031810962297,-35.6594764233114,Tríplice Viral (D1) - 1 ano - Nº de doses: 372 - Cob(%): 85.03
+2023,8º distrito,Poliomielite Oral (R1),1 ano,346,79.09,-9.58031810962297,-35.6594764233114,Poliomielite Oral (R1) - 1 ano - Nº de doses: 346 - Cob(%): 79.09
+2023,8º distrito,DTP (R1),1 ano,341,77.94,-9.58031810962297,-35.6594764233114,DTP (R1) - 1 ano - Nº de doses: 341 - Cob(%): 77.94
+2023,8º distrito,Pneumocócica 10 (REF),1 ano,375,85.71,-9.58031810962297,-35.6594764233114,Pneumocócica 10 (REF) - 1 ano - Nº de doses: 375 - Cob(%): 85.71
+2023,8º distrito,Meningocócica C (REF),1 ano,379,86.63,-9.58031810962297,-35.6594764233114,Meningocócica C (REF) - 1 ano - Nº de doses: 379 - Cob(%): 86.63
+2023,8º distrito,Hepatite A (DU),1 ano,364,83.20,-9.58031810962297,-35.6594764233114,Hepatite A (DU) - 1 ano - Nº de doses: 364 - Cob(%): 83.20

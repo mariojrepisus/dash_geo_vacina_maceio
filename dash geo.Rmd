@@ -1,0 +1,1292 @@
+---
+title: "Sala de situação - Vacina Maceió"
+subtitle: "Georreferenciamento e dados da vacinação de Maceió"
+output: 
+  flexdashboard::flex_dashboard:        # insere menu de compartilhamento
+    theme: spacelab
+    source_code: embed   # disponibiliza o código
+    orientation: columns
+    vertical_layout: fill
+    logo: "prefmaceiologo.jpg"
+    favicon: "prefmaceiologo.jpg"
+  runtime: shiny
+---
+
+```{r setup, include=FALSE}
+
+## lendo todas as bibliotecas necessárias para rodar o painel
+
+library(flexdashboard)
+library(tidyverse)
+library(leaflet)
+library(geobr)
+library(plotly)
+library(shiny)
+
+## fonte: vacinados por vacina - sipniweb tratados com novo_georef.R
+## esse é o arquivo que contem a soma das doses por unidade de saúde. 
+## Ele está destrinchado pela vacina e tipo de dose também. no futuro da pra usar ele pra fazer esses filtros
+## Para atualizar, é usar o script "novo georef.R" - lá já tem o tratamento de dados pra deixar ele prontinho pra vir pra cá
+doses_georef <- read_csv("doses_georef_21_22_coords.csv", na = "-")|>
+  filter(ano_aplic == 2022)
+
+## fonte: Nadja e Sandra - cobertura, editada em excel e salva em .csv
+## essa é uma planilha feita pela Nadja. compilei os dados no planilhas Google e deixei com o cabecalho que está ai
+## é só preencher ela com os novos dados que a Nadja ou a Sandra fornecerem e alimentar aqui também
+cob_22_23 <- read_csv("cob_22_23.csv")
+
+## fonte: cob_22_23.csv
+## essa aqui é uma planilha que fiz por distrito com base nessa anterior. tive que colocar esses dados em html pra eles
+## ficarem legais para o primeiro mapa que aparece na aba georreferenciamento, 
+## para aparecer um comparativo de cobertura por distrito e por ano
+## se você conseguir, pode automatizar essa transformação para html por código com os dados do csv logo acima
+cob_distritos <- read_csv("cob_distritos.csv")
+
+### fonte: editada em excel e salva em .csv
+## essa tabela é a de cobertura geral que fica logo na primeira pagina do georef,
+## voce pode automatizar pra deixar esse dado direto da cob_22_23, mas as vezes tem diferença nos dados que o pessoal
+## entrega entre os anos, ai aparecia um monte de NA que a própria Eunice não gostava, e decidi deixar assim mesmo,
+## mas pode automatizar, só falar com a Eunice
+cob_geral <- read_csv('cob_geral.csv')
+
+### fonte: sipniweb - cobertura vacinal
+## esse aqui é um tabulado que peguei direto do sipniweb. acredito que nao vai variar mais em nada,
+## e você pode usar como um dado fixo, pq só tem coberturas de 2021 e 2022
+## os dados númericos são lidos como texto, pq tem que ser escrito com ponto, e não com vírgula (se quiser codar de outra forma, é valido)
+cob_por_mes <- read_csv("Cobertura21_22_maceio.csv")
+
+### fonte: sumarização do doses_georef_21_22_coords.csv das vacinas por dose, depois calculo no excel das taxas de abandono (fiz manual o cálculo)
+## essa tabela foi uma que fiz sumarizando os dados de vacinação que temos, mas tive que fazer muito calculo na munheca,
+## pq tem que calcular o total das d1 dos esquemas multidose menos o total das ultimas doses do esquema.
+## pede pra alguem do pni fazer esse cálculo, apesar de que acho que você vai precisar sumarizar a contagem de doses, talvez
+tx_ab21_23 <- read_csv("tx_abandono_21-22.csv")
+
+### fonte: dados da DVS editados em excel, e com nome dos bairros iguais aos bairros de Maceió pelo pacote geobr do ipea
+## Essa tabela ja veio praticamente pronta da DVS. Não sei como o pessoal chegou nela, e a gnt só usa aqui no pni
+pop_bairros <- read_csv("Doses para georef - pop_bairro.csv") |>
+  rename( "name_neighborhood" = Descricao)
+
+### fonte: dados da DVS editados em excel, e com nome dos bairros iguais aos bairros de Maceió pelo pacote geobr do ipea
+## Essa tabela é a de cima, mas nessa coloquei tambem o nome das unidades de cada bairro
+f5_bairros <- read_csv("f5_priorizacao_bairros.csv")|>
+  rename("name_neighborhood" = Bairros)
+
+## essa é a lista dos distritos
+lista <- tibble(sort(paste(unique(doses_georef$ds),sep = ",")))
+
+
+## essa aqui é uma paleta que uso pra colorir os distritos no mapa
+pallette <- colorFactor(palette = c("orange","steelblue","red","blue","#f01f73",
+                                     "green","purple","yellow","#5b5b58","white",
+                                     "brown","#cc7722"),
+                        levels = c("1º distrito","2º distrito","3º distrito",
+                        "4º distrito","5º distrito","6º distrito",
+                        "7º distrito","8º distrito","Clínicas privadas",
+                        "Distrito sanitário","Maternidades","Upas")
+)
+
+
+## essa é uma paleta pra estabelecimentos que não são unidades de saúde
+pallette2 <- colorFactor(palette = c("#5b5b58",
+                                     "brown","#cc7722","black", "black"),
+                        levels = c("Clínicas privadas",
+                        "Distrito sanitário","Maternidades","Upas","-",NA) )
+
+
+## essa é uma paleta para os distritos sanitários quando uso os dados direto do geobr
+pallette_geobr <- colorFactor(palette = c("orange","steelblue","red","blue","#f01f73",
+                                     "green","purple","yellow"),
+                        levels = c("Primeira Regiao","Segunda Regiao",
+                        "Terceira Regiao","Quarta Regiao","Quinta Regiao",
+                        "Sexta Regiao","Sétima Regiao","Oitava Regiao") )
+
+
+
+
+## essa paleta usava pra ver a densidade de doses por bairro. Não tou usando no momento mas pode ser útil
+pallette_doses <- colorNumeric(palette = c("red","yellow","#009900","#009900","#088F8F","#088F8F"),                               domain = c(0:6))
+
+## essa paleta uso para fazer análise de cobertura vacinal. bem importante ela
+pallette_cob <- colorNumeric(palette = c("red","yellow","#009900","#088F8F"),
+                             domain = c(40,90,100,150))
+
+## essa paleta é a do segundo mapa, que categoriza os bairros de Maceió por concentração populacional
+pallette_prior <- colorFactor(palette = c("red","yellow","#009900"),
+                             domain = c("Prioridade 1 (70-80% da pop.)",
+                                        "Prioridade 2 (10-15% da pop.)",
+                                        "Prioridade 3 (até 5% da pop.)"))
+
+## essa paleta é a do terceiro mapa, que é utilizada para densidade populacional
+pallette_pop1 <- colorNumeric(palette = c("steelblue","#088F8F","#009900","yellow","orange","red"),
+                              domain = 0:120000)
+
+ds <-doses_georef$ds
+
+## aqui leio os bairros de Maceió pelo pacote geobr, pra pegar o specialframe deles
+maceio <- read_neighborhood(year = 2010)|>
+  filter(code_muni == 2704302)
+
+## aqui sumarizo as doses por bairro do doses_georef
+doses_bairros <- doses_georef |>
+  select(bairros,n)|>
+  group_by(bairros) |>
+  summarise(
+    "n" = sum(n)
+  ) |>
+  rename("name_neighborhood" = bairros)
+
+## aqui coloco a quantidade de doses aplicadas junto ao sf dos bairros de Maceió
+mapa_bairros <- left_join(maceio,doses_bairros)
+
+## limpando o pop_bairros (nem lembro pq fiz isso)
+pop_bairros <- pop_bairros |>
+  filter(name_neighborhood != "")
+
+## juntando as informações de população com as das doses aplicadas por bairro
+mapa_bairros <- left_join(mapa_bairros,pop_bairros)|>
+  mutate("dens_dose" = n/total_pop)|>
+  mutate(name_subdistrict = str_replace(name_subdistrict,
+                                        pattern = "Região",
+                                        replacement = "Regiao"))
+
+## limpeza dos "~" do nome "região", pra não atrapalhar na leitura
+mapa_2 <- left_join(mapa_bairros,f5_bairros)|>
+    mutate(name_subdistrict = str_replace(name_subdistrict,
+                                        pattern = "Região",
+                                        replacement = "Regiao"))
+
+
+### perdão ai, mas as datas de extração e atualização tem editar manualmente ainda
+
+```
+# Doses por unidade e distrito {data-navmenu="Georreferenciamento"}
+
+## Column {data-width="650"}
+
+### Mapa de distribuição de doses. Maceió 2022
+
+```{r mapa geral}
+
+## leaflet de base para apresentação
+## criando arquivo para leitura pelo leaflet
+doses_georef1 <- doses_georef |>
+  ## selecionando só o necessário (n = n de doses)
+  select(lat,long,nome_google,ds,n) |>
+  group_by(lat,long,nome_google,ds) |>
+  ## somando as doses
+  summarise(
+    "n" = sum(n)
+  )|>
+  ## colocando varias colunas pra mutate pra tornar coord numericas e criando uma tag pra aparecer no mapa
+  mutate(lat = as.numeric(lat),
+         long = as.numeric(long),
+         "tag" = paste(nome_google,ds,
+                       paste("Nº de doses:",n,sep = " "),
+                       sep = "
+                       "))|>
+  mutate_all(replace_na,"-")
+
+## codando o mapa
+leaflet(mapa_bairros) |>
+  ## desenhando os bairros e pintando eles de acordo com o distrito sanitário
+  addPolygons(weight = 1, color = pallette_geobr(mapa_bairros$name_subdistrict))|>
+  ## adicionando o mapa de fundo
+  addTiles() |>
+  ## aqui a gnt ta add os circulos que indicam o número de doses por unidade 
+  ## (cada latitude e longitude é pra uma unidade em específico)
+  addCircles(
+    lng = doses_georef1$long, 
+    lat = doses_georef1$lat,
+    ## colocando aquela tag com o numero de doses e o distrito
+    label = doses_georef1$tag,
+    ## ajustando linhas e opacidade da cor do distrito
+    fillOpacity = 0.4,
+    opacity = 0.6,
+    ## colocando a tag no mapa em oculto (só passando o mouse aparece)
+    labelOptions = labelOptions(noHide = F),
+    weight = 12, 
+    ## colocando o tamanho do circulo de acordo com o número de doses
+    radius = doses_georef1$n / 30,
+    ## usando a paleta do distrito pra colorir o mapa
+    color = pallette(doses_georef1$ds),
+    group = "doses") |>
+  ## o unico lugar onde usei o cob_distritos (ve com o pessoal se pode tirar, achei essa parte um tanto inutil pq essas informações vão estar em outras partes do relatório)
+  addMarkers(
+    lat = cob_distritos$long,
+    lng = cob_distritos$lat,
+    popup = cob_distritos$text,
+    group = "cobertura por DS"
+  ) |>
+  ## forcei a legenda pq tava aparecendo uns NA num sei de onde (não tinha nenhum distrito como NA nos dados)
+  addLegend("bottomright",
+            colors = c("orange","steelblue","red","blue","#f01f73",
+                                     "green","purple","yellow","#5b5b58","white",
+                                     "brown","#cc7722"),
+                        labels = c("1º distrito","2º distrito","3º distrito",
+                        "4º distrito","5º distrito","6º distrito",
+                        "7º distrito","8º distrito","Clínicas privadas",
+                        "Distrito sanitário","Maternidades","Upas"),
+            title = "Distritos",
+            opacity = 1) |>
+  ## adicionei uns controles para aparecer o numero de doses e a cobertura por ds
+  addLayersControl(
+    overlayGroups = c("doses", "cobertura por DS"),
+    options = layersControlOptions(collapsed = FALSE)
+  )
+
+
+
+```
+
+### Fonte: SIPNI web - CGPNI/SVSA/MS. Dados extraidos em 06/12/2023 às 15h15. Painel atualizado em: 08/12/2023 às 17h05. {data-height=10}
+
+## Column
+
+### Doses por unidade. Maceió 2022
+
+```{r}
+doses_georef |>
+  select(nome_google,ds,n) |>
+  group_by(nome_google,ds) |>
+  summarise(
+    "Nº de doses" = sum(n)
+  )|>
+  arrange(ds) |>
+  rename("Nome da unidade" = nome_google,
+         "Distrito Sanitário" = ds)|>
+  knitr::kable()
+```
+
+### Cobertura geral 2022 - 2023
+
+```{r}
+cob_geral1 <- cob_geral %>%
+  select(-`03/2023(%)`)|>
+  rename("2022(%)" = `2022(%)`,
+         "04-2023(%)" = `04/2023(%)`,
+         "Faixa Etária" = `Faixa Etária`)
+
+knitr::kable(cob_geral1,align = "r")
+```
+### Fonte: SIPNIweb e Novo SIPNI - CGPNI/SVSA/MS extraidos em 07/12/2023. {data-height=10}
+
+# Mapas da população {data-navmenu="Georreferenciamento"}
+
+## Column
+
+### Distribuição dos bairros por prioridade
+
+```{r}
+## esse mapa aqui foi feito pra classificar os bairros por população. A classificação foi simples
+## os bairros mais populosos que conscentravam 70-80% da população - prioridade 1
+## os bairros mais populosos que vinham logo depois e concentravam 10-15% da pop - prioridade 2
+## os bairros restantes - prioridade 3
+## da pra automatizar, mas a gnt fez isso no excel com ordenar os bairros por população, soma e regra de 3 pra saber a porcentagem
+leaflet(mapa_2)|>
+  ## addtiles é pra adicionar o mapa base
+  addTiles()|>
+  ## adicionando as bordas e pintando o mapa
+  addPolygons(weight = 1, 
+              fillOpacity = 0.5,
+              fillColor = pallette_prior(mapa_2$Prioridade), ## essa paleta coloquei pra colocar as prioridades, ta lá no setup
+              ## aqui coloquei a tag pra identificar o nome do bairro e quantidade de habitantes dele
+              label = paste(mapa_2$name_neighborhood,
+                            paste(round(mapa_2$total, digits = 1),"habs."), 
+                            sep = " - ")) |>
+  ## adicionando a legenda por prioridade
+  addLegend(
+    "bottomright",
+    pal = pallette_prior,
+    values = f5_bairros$Prioridade,
+    title = "Prioridade por concentração de pessoas",
+    na.label = "-"
+  )
+
+```
+### Fonte: Diretoria de Vigilancia em Saúde - SMS Maceió. Dados atualizados do IBGE. 2022 {data-height=10}
+## Column
+
+### Distribuição da população por bairro
+
+```{r}
+## Esse aqui é mais simples: ele só colore o mapa com a população na forma de mapa de calor
+leaflet(mapa_2)|>
+  ## mapa base
+  addTiles()|>
+  ## adicionando os bairros
+  addPolygons(weight = 1, 
+              fillOpacity = 0.5,
+              ## pintando os bairros com uma paleta de calor de 1 a 120000
+              fillColor = pallette_pop1(mapa_2$total),
+              label = paste(mapa_2$name_neighborhood,
+                            paste(round(mapa_2$total, digits = 1),"habs."), 
+                            sep = " - ")) |>
+  ## adicionando legenda
+  addLegend(
+    "bottomright",
+    pal = pallette_pop1,
+    values = f5_bairros$total,
+    title = "Populacao por bairro",
+    na.label = "-"
+  )
+
+```
+
+# População de Maceió por bairro {data-navmenu="Georreferenciamento"}
+
+## Column
+
+### Tabela da população por bairros
+
+```{r echo=FALSE}
+## essa é a tabela da população dos bairros 
+## tenta usar depois o kableextra, que acredito que vai ajudar a melhorar a visualização
+knitr::kable(f5_bairros|>
+               rename("bairro" = name_neighborhood))
+
+```
+### Fonte: Diretoria de Vigilancia em Saúde - SMS Maceió. Dados atualizados do IBGE. 2022 {data-height=10}
+
+
+# Cobertura vacinal {data-navmenu="Indicadores"}
+
+## Column
+
+### Cobertura vacinal por vacina - \<1 ano
+
+```{r}
+## Quando a gnt alimenta o cob_por_mes, sempre coloque o último mês como dezembro pra poder não dar bug na hora de ler
+## aqui ele vai sumarizar os dados por ano e por vacina nos menores de 1 ano
+cob_21_menor <- cob_por_mes |>
+  mutate(`Cob Acumulada` = as.numeric(`Cob Acumulada`))|>
+  filter(mes == "dezembro",
+         fx_etaria == "<1 ano")|>
+  select(vacina,`Cob Acumulada`,ano)|>
+  group_by(vacina)|>
+  pivot_wider(names_from = ano,
+              values_from = `Cob Acumulada`)|>
+  arrange(vacina)
+## usando o knitr, mas se tiver outro melhor (kableextra, por exemplo), usa ai
+knitr::kable(cob_21_menor)
+
+```
+
+### Cobertura vacinal por vacina - 1 ano
+
+```{r}
+## mesma coisa do anterior, mas agora com a pop de 1 ano
+cob_21_menor <- cob_por_mes |>
+  mutate(`Cob Acumulada` = as.numeric(`Cob Acumulada`))|>
+  filter(mes == "dezembro",
+         fx_etaria == "1 ano")|>
+  select(vacina,`Cob Acumulada`,ano)|>
+  group_by(vacina)|>
+  pivot_wider(names_from = ano,
+              values_from = `Cob Acumulada`)|>
+  arrange(vacina)
+
+knitr::kable(cob_21_menor)
+
+```
+### Fonte: SIPNIweb e Novo SIPNI - CGPNI/SVSA/MS extraidos em 07/12/2023. {data-height=10}
+## Column
+
+### Menores de 1 ano
+
+```{r}
+## aqui vou tratar os dados da cobertura para aparecer num grafico plotado com plotly
+cob_graf <- cob_por_mes |>
+  ## ajustando colocando dados da planilha como numerico, pq na leitura ficou como texto
+  mutate(`Cob Acumulada` = as.numeric(`Cob Acumulada`))|>
+  ## filtrando pelo último mes registrado e pelos menores de um ano
+  filter(mes == "dezembro",
+    fx_etaria == "<1 ano")|>
+  select(vacina,ano,`Cob Acumulada`,fx_etaria)|>
+  ## ajustando nomes
+  rename("cobertura" = `Cob Acumulada`,
+         "Faixa_etaria" = fx_etaria)|>
+  ## tirando os NA pra não fazer raiva na hora de gerar o gráfico
+  mutate_all(replace_na,0)
+
+## gerando o gráfico
+g1=ggplot(cob_graf,
+ aes(
+   x = cobertura,
+   y = vacina
+ )
+)+
+  ## ficou legal com geom_col, mas pode ser que possa ser feito de outra forma
+    geom_col(fill = pallette_cob(cob_graf$cobertura))+
+    facet_wrap(vars(ano))+
+    geom_text(aes(label = cobertura), 
+              stat = "identity", 
+              hjust = 1,
+              color = "black",
+              size = 5)+
+    theme_minimal()+
+    theme(axis.text = element_text(size = 12))+
+  labs(
+    y = NULL
+  )
+
+ggplotly(g1)
+
+```
+
+### 1 ano
+
+```{r}
+## merma coisa do outro
+cob_graf <- cob_por_mes |>
+  mutate(`Cob Acumulada` = as.numeric(`Cob Acumulada`))|>
+  filter(mes == "dezembro",
+    fx_etaria == "1 ano")|>
+  select(vacina,ano,`Cob Acumulada`,fx_etaria)|>
+  rename("cobertura" = `Cob Acumulada`,
+         "Faixa_etaria" = fx_etaria)|>
+  mutate_all(replace_na,0)
+
+g2=ggplot(cob_graf,
+ aes(
+   x = cobertura,
+   y = vacina
+ )
+)+
+    geom_col(fill = pallette_cob(cob_graf$cobertura))+
+    facet_wrap(vars(ano))+
+    geom_text(aes(label = cobertura), 
+              stat = "identity", 
+              hjust = 1,
+              color = "black",
+              size = 5)+
+    theme_minimal()+
+    theme(axis.text = element_text(size = 12))+
+    labs(y=NULL)
+
+ggplotly(g2)
+```
+
+# Taxa de abandono {data-navmenu="Indicadores"}
+
+## Column
+
+### Taxa de abandono anual das doses (Estratégia - rotina)
+
+```{r}
+## aqui a tabela ja ta toda pronta, só que ela ta longer, ai dou um wider pra fazer o comparativo
+tx1 <- tx_ab21_23 |>
+  filter(fx_etaria == "<1 ano" | fx_etaria == "1 ano" )|>
+  select(Produto,fx_etaria,Abandono,ano)|>
+  group_by(Produto,fx_etaria)|>
+  pivot_wider(names_from = ano,
+              values_from = Abandono)|>
+  rename("Vacina" = Produto,
+         "Faixa etária" = fx_etaria)|>
+  arrange(`Faixa etária`,Vacina)
+
+knitr::kable(tx1)
+```
+### Fonte: SIPNIweb e Novo SIPNI - CGPNI/SVSA/MS. Atualizado em: 25/11/2023 às 15h00. {data-height=10}
+
+## Column {data-width="400"}
+
+### Grafico de taxas de abandono
+
+```{r}
+## tive que tratar muito os dados pra poder deixar no gráfico certinho
+tx1 <- tx_ab21_23 |>
+  ## tirei a tetra pq ela ta dentro da tríplice e nao ta sendo mais administrada (muito pouco aqui em Maceió)
+  filter(fx_etaria == "<1 ano" | fx_etaria == "1 ano",
+         Produto != "Tetra Viral")|>
+  ## só tirando % e transformando em número
+  mutate(Abandono = str_replace(Abandono,
+                                pattern = "%",
+                                replacement = ""))|>
+  mutate(Abandono = as.numeric(str_replace(Abandono,
+                                pattern = ",",
+                                replacement = ".")))|>
+  select(Produto,fx_etaria,Abandono,ano)|>
+  rename("Vacina" = Produto,
+         "Faixa etária" = fx_etaria)|>
+  arrange(Vacina)
+
+g3=ggplot(tx1,
+ aes(
+   x = Abandono,
+   ## se voce conseguir colocar isso aqui ordem inversa pra ficar igual a tabela, vai ser um heroi
+   y = reorder(Vacina, +Abandono)
+ )
+)+ ## geom_col com facet wrap pra fazer a comparação dos anos. por enquanto tem só 2022 e 20
+    geom_col(fill = "orange")+
+    facet_wrap(vars(ano))+
+    geom_text(aes(label = Abandono), 
+               stat = "identity", 
+               hjust = 1,
+               color = "black",
+              size = 4)+
+    labs(y = "Vacina")+
+    theme_minimal()+
+    theme(axis.text = element_text(size = 12))+
+  labs(y=NULL)
+ggplotly(g3)
+```
+
+# 1º distrito {data-navmenu="Distritos sanitários"}
+
+## Column
+
+### Mapa de distribuição unidades. Maceió, 2022
+
+```{r}
+### esse comentário serve pra todos os outros distritos
+
+## aqui vamos começar selecionar os dados que realmente importam pra fazer o mapa do distrito
+doses_georef <- doses_georef |>
+  ## selecionando o essencial (nome google é o nome bunitinho. o do cnes achei as vezes meio bizarro, mas se for a unica opção, vale usar o nome do cnes...)
+  select(lat,long,nome_google,ds,n) |>
+  group_by(lat,long,nome_google,ds) |>
+  ## agrupando e sumarizando
+  summarise(
+    "n" = sum(n)
+  )|>
+  ## criando uma tag para mostrar no mapa com nome, distrito e nº de doses (por isso um nome bunitinho)
+  mutate(lat = as.numeric(lat),
+         long = as.numeric(long),
+         "tag" = paste(nome_google,ds,
+                       paste("Nº de doses:",n,sep = " "),
+                       sep = "
+                       ")
+  )
+
+## filtrando os dados por distrito
+doses_georef_ds1 <- doses_georef |>
+  filter(ds == "1º distrito")
+
+## pegando o arquivo de Maceió do geobr e filtrando pela primeira região economica (que é mesma do 1º distrito sanitário)
+mapa_bairros_ds1 <- mapa_bairros|>
+  filter(name_subdistrict == "Primeira Regiao")
+
+## criando o mapa
+mapads1 <- leaflet(mapa_bairros_ds1) |>
+  ## adicionando os bairros e pintando com a cor do primeiro mapa pra aquele distrito
+  addPolygons(weight = 1, color = pallette_geobr(mapa_bairros_ds1$name_subdistrict))|>
+  ## add mapa base
+  addTiles() |>
+  ## adicionando circulos com o tamanho diretamente proporcional ao numero de doses
+  addCircles(
+    lng = doses_georef_ds1$long, 
+    lat = doses_georef_ds1$lat,
+    ## aqui coloco a tag que queria que aparecesse no mapa
+    label = doses_georef_ds1$tag,
+    labelOptions = labelOptions(noHide = F),
+    ## tive que fazer uma correção no tamanho do raio pra ficar visualmente melhor
+    weight = 12, radius = doses_georef_ds1$n / 50,
+    ## a cor botei direto, nao sei o porque...
+    color = "orange" ) 
+
+mapads1
+```
+### Fonte: SIPNI web - CGPNI/SVSA/MS. Dados extraidos em 06/12/2023 às 15h15. {data-height=10}
+
+## Column
+
+### Doses por unidade. Maceió, 2022
+
+```{r}
+
+doses_georef |>
+  select(nome_google,ds,n) |>
+  filter(ds == "1º distrito")|>
+  group_by(nome_google,ds) |>
+  summarise(
+    "Nº de doses" = sum(n)
+  )|>
+  arrange(ds) |>
+  rename("Nome da unidade" = nome_google,
+         "Distrito Sanitário" = ds)|>
+  knitr::kable()
+```
+
+### Cobertura 2022
+
+```{r}
+tableds1_22 <- cob_22_23 |>
+  filter(ano == 2022 & ds == "1º distrito") |>
+  select(Vacinas,`Nº Doses`,Cob)|>
+  rename("Nº de doses" = `Nº Doses`,
+         "Cob 22 (%)" = Cob)
+
+  knitr::kable(tableds1_22)
+```
+
+### Cobertura 2023
+
+```{r}
+tableds1_23 <- cob_22_23 |>
+  filter(ano == 2023 & ds == "1º distrito") |>
+  select(Vacinas,`Nº Doses`,Cob)|>
+  rename("Nº de doses" = `Nº Doses`,
+         "Cob 23 (%)" = Cob)
+
+  knitr::kable(tableds1_23)
+```
+### Fonte: SIPNIweb e Novo SIPNI - CGPNI/SVSA/MS extraidos em 07/12/2023. {data-height=10}
+# 2º distrito {data-navmenu="Distritos sanitários"}
+
+## Column
+
+### Mapa de distribuição unidades. Maceió, 2022
+
+```{r}
+
+doses_georef <- doses_georef |>
+  select(lat,long,nome_google,ds,n) |>
+  group_by(lat,long,nome_google,ds) |>
+  summarise(
+    "n" = sum(n)
+  )|>
+  mutate(lat = as.numeric(lat),
+         long = as.numeric(long),
+         "tag" = paste(nome_google,ds,
+                       paste("Nº de doses:",n,sep = " "),
+                       sep = "
+                       ")
+  )
+
+doses_georef_ds2 <- doses_georef |>
+  filter(ds == "2º distrito")
+
+mapa_bairros_ds2 <- mapa_bairros|>
+  filter(name_subdistrict == "Segunda Regiao")
+
+mapads2 <- leaflet(mapa_bairros_ds2) |>
+  addPolygons(weight = 1, color = pallette_geobr(mapa_bairros_ds2$name_subdistrict))|>
+  addTiles() |>
+  addCircles(
+    lng = doses_georef_ds2$long, 
+    lat = doses_georef_ds2$lat,
+    label = doses_georef_ds2$tag,
+    labelOptions = labelOptions(noHide = F),
+    weight = 12, radius = doses_georef_ds2$n / 50,
+    color = "steelblue" ) 
+
+mapads2
+```
+### Fonte: SIPNI web - CGPNI/SVSA/MS. Dados extraidos em 06/12/2023 às 15h15. {data-height=10}
+## Column
+
+### Doses por unidade. Maceió, 2022
+
+```{r}
+doses_georef |>
+  select(nome_google,ds,n) |>
+  filter(ds == "2º distrito")|>
+  group_by(nome_google,ds) |>
+  summarise(
+    "Nº de doses" = sum(n)
+  )|>
+  arrange(ds) |>
+  rename("Nome da unidade" = nome_google,
+         "Distrito Sanitário" = ds)|>
+  knitr::kable()
+```
+
+
+### Cobertura 2022
+
+```{r}
+tableds2_22 <- cob_22_23 |>
+  filter(ano == 2022 & ds == "2º distrito") |>
+  select(Vacinas,`Nº Doses`,Cob)|>
+  rename("Nº de doses" = `Nº Doses`,
+         "Cob 22 (%)" = Cob)
+
+  knitr::kable(tableds2_22)
+```
+
+### Cobertura 2023
+
+```{r}
+tableds2_23 <- cob_22_23 |>
+  filter(ano == 2023 & ds == "2º distrito") |>
+  select(Vacinas,`Nº Doses`,Cob)|>
+  rename("Nº de doses" = `Nº Doses`,
+         "Cob 23 (%)" = Cob)
+
+  knitr::kable(tableds2_23)
+```
+### Fonte: SIPNIweb e Novo SIPNI - CGPNI/SVSA/MS extraidos em 07/12/2023. {data-height=10}
+# 3º distrito {data-navmenu="Distritos sanitários"}
+
+## Column
+
+### Mapa de distribuição unidades. Maceió, 2022
+
+```{r}
+
+doses_georef <- doses_georef |>
+  select(lat,long,nome_google,ds,n) |>
+  group_by(lat,long,nome_google,ds) |>
+  summarise(
+    "n" = sum(n)
+  )|>
+  mutate(lat = as.numeric(lat),
+         long = as.numeric(long),
+         "tag" = paste(nome_google,ds,
+                       paste("Nº de doses:",n,sep = " "),
+                       sep = "
+                       ")
+  )
+doses_georef_ds3 <- doses_georef |>
+  filter(ds == "3º distrito")
+
+mapa_bairros_ds3 <- mapa_bairros|>
+  filter(name_subdistrict == "Terceira Regiao")
+
+mapads3 <- leaflet(mapa_bairros_ds3) |>
+  addPolygons(weight = 1, color = pallette_geobr(mapa_bairros_ds3$name_subdistrict))|>
+  addTiles() |>
+  addCircles(
+    lng = doses_georef_ds3$long, 
+    lat = doses_georef_ds3$lat,
+    label = doses_georef_ds3$tag,
+    labelOptions = labelOptions(noHide = F),
+    weight = 12, radius = doses_georef_ds3$n / 50,
+    color = "red" )
+
+mapads3
+```
+### Fonte: SIPNI web - CGPNI/SVSA/MS. Dados extraidos em 06/12/2023 às 15h15. {data-height=10}
+## Column
+
+### Doses por unidade. Maceió, 2022
+
+```{r}
+doses_georef |>
+  select(nome_google,ds,n) |>
+  filter(ds == "3º distrito")|>
+  group_by(nome_google,ds) |>
+  summarise(
+    "Nº de doses" = sum(n)
+  )|>
+  arrange(ds) |>
+  rename("Nome da unidade" = nome_google,
+         "Distrito Sanitário" = ds)|>
+  knitr::kable()
+```
+
+
+### Cobertura 2022
+
+```{r}
+tableds3_22 <- cob_22_23 |>
+  filter(ano == 2022 & ds == "3º distrito") |>
+  select(Vacinas,`Nº Doses`,Cob)|>
+  rename("Nº de doses" = `Nº Doses`,
+         "Cob 22 (%)" = Cob)
+
+  knitr::kable(tableds3_22)
+```
+
+### Cobertura 2023
+
+```{r}
+tableds3_23 <- cob_22_23 |>
+  filter(ano == 2023 & ds == "3º distrito") |>
+  select(Vacinas,`Nº Doses`,Cob)|>
+  rename("Nº de doses" = `Nº Doses`,
+         "Cob 23 (%)" = Cob)
+
+  knitr::kable(tableds3_23)
+```
+### Fonte: SIPNIweb e Novo SIPNI - CGPNI/SVSA/MS extraidos em 07/12/2023. {data-height=10}
+# 4º distrito {data-navmenu="Distritos sanitários"}
+
+## Column
+
+### Mapa de distribuição unidades. Maceió, 2022
+
+```{r}
+
+doses_georef <- doses_georef |>
+  select(lat,long,nome_google,ds,n) |>
+  group_by(lat,long,nome_google,ds) |>
+  summarise(
+    "n" = sum(n)
+  )|>
+  mutate(lat = as.numeric(lat),
+         long = as.numeric(long),
+         "tag" = paste(nome_google,ds,
+                       paste("Nº de doses:",n,sep = " "),
+                       sep = "
+                       ")
+  )
+
+doses_georef_ds4 <- doses_georef |>
+  filter(ds == "4º distrito")
+
+mapa_bairros_ds4 <- mapa_bairros|>
+  filter(name_subdistrict == "Quarta Regiao")
+
+mapads4 <- leaflet(mapa_bairros_ds4) |>
+  addPolygons(weight = 1, color = pallette_geobr(mapa_bairros_ds4$name_subdistrict))|>
+  addTiles() |>
+  addCircles(
+    lng = doses_georef_ds4$long, 
+    lat = doses_georef_ds4$lat,
+    label = doses_georef_ds4$tag,
+    labelOptions = labelOptions(noHide = F),
+    weight = 12, radius = doses_georef_ds4$n / 50,
+    color = "blue" )
+
+mapads4
+
+```
+### Fonte: SIPNI web - CGPNI/SVSA/MS. Dados extraidos em 06/12/2023 às 15h15. {data-height=10}
+## Column
+
+### Doses por unidade. Maceió, 2022
+
+```{r}
+doses_georef |>
+  select(nome_google,ds,n) |>
+  filter(ds == "4º distrito")|>
+  group_by(nome_google,ds) |>
+  summarise(
+    "Nº de doses" = sum(n)
+  )|>
+  arrange(ds) |>
+  rename("Nome da unidade" = nome_google,
+         "Distrito Sanitário" = ds)|>
+  knitr::kable()
+```
+
+
+### Cobertura 2022
+
+```{r}
+tableds4_22 <- cob_22_23 |>
+  filter(ano == 2022 & ds == "4º distrito") |>
+  select(Vacinas,`Nº Doses`,Cob)|>
+  rename("Nº de doses" = `Nº Doses`,
+         "Cob 22 (%)" = Cob)
+
+  knitr::kable(tableds4_22)
+```
+
+### Cobertura 2023
+
+```{r}
+tableds4_23 <- cob_22_23 |>
+  filter(ano == 2023 & ds == "4º distrito") |>
+  select(Vacinas,`Nº Doses`,Cob)|>
+  rename("Nº de doses" = `Nº Doses`,
+         "Cob 23 (%)" = Cob)
+
+  knitr::kable(tableds4_23)
+```
+### Fonte: SIPNIweb e Novo SIPNI - CGPNI/SVSA/MS extraidos em 07/12/2023. {data-height=10}
+# 5º distrito {data-navmenu="Distritos sanitários"}
+
+## Column
+
+### Mapa de distribuição unidades. Maceió, 2022
+
+```{r}
+
+doses_georef <- doses_georef |>
+  select(lat,long,nome_google,ds,n) |>
+  group_by(lat,long,nome_google,ds) |>
+  summarise(
+    "n" = sum(n)
+  )|>
+  mutate(lat = as.numeric(lat),
+         long = as.numeric(long),
+         "tag" = paste(nome_google,ds,
+                       paste("Nº de doses:",n,sep = " "),
+                       sep = "
+                       ")
+  )
+
+doses_georef_ds5 <- doses_georef |>
+  filter(ds == "5º distrito")
+
+mapa_bairros_ds5 <- mapa_bairros|>
+  filter(name_subdistrict == "Quinta Regiao")
+
+mapads5 <- leaflet(mapa_bairros_ds5) |>
+  addPolygons(weight = 1, color = pallette_geobr(mapa_bairros_ds5$name_subdistrict))|>
+  addTiles() |>
+  addCircles(
+    lng = doses_georef_ds5$long, 
+    lat = doses_georef_ds5$lat,
+    label = doses_georef_ds5$tag,
+    labelOptions = labelOptions(noHide = F),
+    weight = 12, radius = doses_georef_ds5$n / 50,
+    color = "#f01f73" ) 
+
+mapads5
+```
+### Fonte: SIPNI web - CGPNI/SVSA/MS. Dados extraidos em 06/12/2023 às 15h15. {data-height=10}
+## Column
+
+### Doses por unidade. Maceió, 2022
+
+```{r}
+doses_georef |>
+  select(nome_google,ds,n) |>
+  filter(ds == "5º distrito")|>
+  group_by(nome_google,ds) |>
+  summarise(
+    "Nº de doses" = sum(n)
+  )|>
+  arrange(ds) |>
+  rename("Nome da unidade" = nome_google,
+         "Distrito Sanitário" = ds)|>
+  knitr::kable()
+```
+
+
+### Cobertura 2022
+
+```{r}
+tableds5_22 <- cob_22_23 |>
+  filter(ano == 2022 & ds == "5º distrito") |>
+  select(Vacinas,`Nº Doses`,Cob)|>
+  rename("Nº de doses" = `Nº Doses`,
+         "Cob 22 (%)" = Cob)
+
+  knitr::kable(tableds5_22)
+```
+
+### Cobertura 2023
+
+```{r}
+tableds5_23 <- cob_22_23 |>
+  filter(ano == 2023 & ds == "5º distrito") |>
+  select(Vacinas,`Nº Doses`,Cob)|>
+  rename("Nº de doses" = `Nº Doses`,
+         "Cob 23 (%)" = Cob)
+
+  knitr::kable(tableds5_23)
+```
+### Fonte: SIPNIweb e Novo SIPNI - CGPNI/SVSA/MS extraidos em 07/12/2023. {data-height=10}
+# 6º distrito {data-navmenu="Distritos sanitários"}
+
+## Column
+
+### Mapa de distribuição unidades. Maceió, 2022
+
+```{r}
+
+doses_georef <- doses_georef |>
+  select(lat,long,nome_google,ds,n) |>
+  group_by(lat,long,nome_google,ds) |>
+  summarise(
+    "n" = sum(n)
+  )|>
+  mutate(lat = as.numeric(lat),
+         long = as.numeric(long),
+         "tag" = paste(nome_google,ds,
+                       paste("Nº de doses:",n,sep = " "),
+                       sep = "
+                       ")
+  )
+
+doses_georef_ds6 <- doses_georef |>
+  filter(ds == "6º distrito")
+
+mapa_bairros_ds6 <- mapa_bairros|>
+  filter(name_subdistrict == "Sexta Regiao")
+
+mapads6 <- leaflet(mapa_bairros_ds6) |>
+  addPolygons(weight = 1, color = pallette_geobr(mapa_bairros_ds6$name_subdistrict))|>
+  addTiles() |>
+  addCircles(
+    lng = doses_georef_ds6$long, 
+    lat = doses_georef_ds6$lat,
+    label = doses_georef_ds6$tag,
+    labelOptions = labelOptions(noHide = F),
+    weight = 12, radius = doses_georef_ds6$n / 50,
+    color = "green" ) 
+
+mapads6
+```
+### Fonte: SIPNI web - CGPNI/SVSA/MS. Dados extraidos em 06/12/2023 às 15h15. {data-height=10}
+## Column
+
+### Doses por unidade. Maceió, 2022
+
+```{r}
+doses_georef |>
+  select(nome_google,ds,n) |>
+  filter(ds == "6º distrito")|>
+  group_by(nome_google,ds) |>
+  summarise(
+    "Nº de doses" = sum(n)
+  )|>
+  arrange(ds) |>
+  rename("Nome da unidade" = nome_google,
+         "Distrito Sanitário" = ds)|>
+  knitr::kable()
+```
+
+
+### Cobertura 2022
+
+```{r}
+tableds6_22 <- cob_22_23 |>
+  filter(ano == 2022 & ds == "6º distrito") |>
+  select(Vacinas,`Nº Doses`,Cob)|>
+  rename("Nº de doses" = `Nº Doses`,
+         "Cob 22 (%)" = Cob)
+
+  knitr::kable(tableds6_22)
+```
+
+### Cobertura 2023
+
+```{r}
+tableds6_23 <- cob_22_23 |>
+  filter(ano == 2023 & ds == "6º distrito") |>
+  select(Vacinas,`Nº Doses`,Cob)|>
+  rename("Nº de doses" = `Nº Doses`,
+         "Cob 23 (%)" = Cob)
+
+  knitr::kable(tableds6_23)
+```
+### Fonte: SIPNIweb e Novo SIPNI - CGPNI/SVSA/MS extraidos em 07/12/2023. {data-height=10}
+# 7º distrito {data-navmenu="Distritos sanitários"}
+
+## Column
+
+### Mapa de distribuição unidades. Maceió, 2022
+
+```{r}
+
+doses_georef <- doses_georef |>
+  select(lat,long,nome_google,ds,n) |>
+  group_by(lat,long,nome_google,ds) |>
+  summarise(
+    "n" = sum(n)
+  )|>
+  mutate(lat = as.numeric(lat),
+         long = as.numeric(long),
+         "tag" = paste(nome_google,ds,
+                       paste("Nº de doses:",n,sep = " "),
+                       sep = "
+                       ")
+  )
+
+doses_georef_ds7 <- doses_georef |>
+  filter(ds == "7º distrito")
+
+mapa_bairros_ds7 <- mapa_bairros|>
+  filter(name_subdistrict == "Sétima Regiao")
+
+mapads7 <- leaflet(mapa_bairros_ds7) |>
+  addPolygons(weight = 1, color = pallette_geobr(mapa_bairros_ds7$name_subdistrict))|>
+  addTiles() |>
+  addCircles(
+    lng = doses_georef_ds7$long, 
+    lat = doses_georef_ds7$lat,
+    label = doses_georef_ds7$tag,
+    labelOptions = labelOptions(noHide = F),
+    weight = 12, radius = doses_georef_ds7$n / 50,
+    color = "purple" )
+
+mapads7
+```
+### Fonte: SIPNI web - CGPNI/SVSA/MS. Dados extraidos em 06/12/2023 às 15h15. {data-height=10}
+## Column
+
+### Doses por unidade. Maceió, 2022
+
+```{r}
+doses_georef |>
+  select(nome_google,ds,n) |>
+  filter(ds == "7º distrito")|>
+  group_by(nome_google,ds) |>
+  summarise(
+    "Nº de doses" = sum(n)
+  )|>
+  arrange(ds) |>
+  rename("Nome da unidade" = nome_google,
+         "Distrito Sanitário" = ds)|>
+  knitr::kable()
+```
+
+
+### Cobertura 2022
+
+```{r}
+tableds7_22 <- cob_22_23 |>
+  filter(ano == 2022 & ds == "7º distrito") |>
+  select(Vacinas,`Nº Doses`,Cob)|>
+  rename("Nº de doses" = `Nº Doses`,
+         "Cob 22 (%)" = Cob)
+
+  knitr::kable(tableds7_22)
+```
+
+### Cobertura 2023
+
+```{r}
+tableds7_23 <- cob_22_23 |>
+  filter(ano == 2023 & ds == "7º distrito") |>
+  select(Vacinas,`Nº Doses`,Cob)|>
+  rename("Nº de doses" = `Nº Doses`,
+         "Cob 23 (%)" = Cob)
+
+  knitr::kable(tableds7_23)
+```
+### Fonte: SIPNIweb e Novo SIPNI - CGPNI/SVSA/MS extraidos em 07/12/2023. {data-height=10}
+# 8º distrito {data-navmenu="Distritos sanitários"}
+
+## Column
+
+### Mapa de distribuição unidades. Maceió, 2022
+
+```{r}
+
+doses_georef <- doses_georef |>
+  select(lat,long,nome_google,ds,n) |>
+  group_by(lat,long,nome_google,ds) |>
+  summarise(
+    "n" = sum(n)
+  )|>
+  mutate(lat = as.numeric(lat),
+         long = as.numeric(long),
+         "tag" = paste(nome_google,ds,
+                       paste("Nº de doses:",n,sep = " "),
+                       sep = "
+                       ")
+  )
+
+doses_georef_ds8 <- doses_georef |>
+  filter(ds == "8º distrito")
+
+mapa_bairros_ds8 <- mapa_bairros|>
+  filter(name_subdistrict == "Oitava Regiao")
+
+mapads8 <- leaflet(mapa_bairros_ds8) |>
+  addPolygons(weight = 1,opacity = 1 , color = pallette_geobr(mapa_bairros_ds8$name_subdistrict))|>
+  addTiles() |>
+  addCircles(
+    lng = doses_georef_ds8$long, 
+    lat = doses_georef_ds8$lat,
+    label = doses_georef_ds8$tag,
+    labelOptions = labelOptions(noHide = F),
+    weight = 12, radius = doses_georef_ds8$n / 20,
+    color = "yellow" )
+
+mapads8
+```
+### Fonte: SIPNI web - CGPNI/SVSA/MS. Dados extraidos em 06/12/2023 às 15h15. {data-height=10}
+## Column
+
+### Doses por unidade. Maceió, 2022
+
+```{r}
+doses_georef |>
+  select(nome_google,ds,n) |>
+  filter(ds == "8º distrito")|>
+  group_by(nome_google,ds) |>
+  summarise(
+    "Nº de doses" = sum(n)
+  )|>
+  arrange(ds) |>
+  rename("Nome da unidade" = nome_google,
+         "Distrito Sanitário" = ds)|>
+  knitr::kable()
+```
+
+
+### Cobertura 2022
+
+```{r}
+tableds8_22 <- cob_22_23 |>
+  filter(ano == 2022 & ds == "8º distrito") |>
+  select(Vacinas,`Nº Doses`,Cob)|>
+  rename("Nº de doses" = `Nº Doses`,
+         "Cob 22 (%)" = Cob)
+
+  knitr::kable(tableds8_22)
+```
+
+### Cobertura 2023
+
+```{r}
+tableds8_23 <- cob_22_23 |>
+  filter(ano == 2023 & ds == "8º distrito") |>
+  select(Vacinas,`Nº Doses`,Cob)|>
+  rename("Nº de doses" = `Nº Doses`,
+         "Cob 23 (%)" = Cob)
+
+  knitr::kable(tableds8_23)
+```
+### Fonte: SIPNIweb e Novo SIPNI - CGPNI/SVSA/MS extraidos em 07/12/2023. {data-height=10}
+# Outros ES
+
+## Column
+
+### Mapa de distribuição de outros estabelecimentos de saúde
+
+```{r}
+doses_georef <- doses_georef |>
+  select(lat,long,nome_google,ds,n) |>
+  group_by(lat,long,nome_google,ds) |>
+  summarise(
+    "n" = sum(n)
+  )|>
+  mutate(lat = as.numeric(lat),
+         long = as.numeric(long),
+         "tag" = paste(nome_google,ds,
+                       paste("Nº de doses:",n,sep = " "),
+                       sep = "
+                       ")
+  )
+
+doses_georef_es <- doses_georef |>
+  filter(ds == "Clínicas privadas" | ds == "Distrito sanitário" |
+                ds == "Maternidades" | ds == "Upas" | ds == "-" | ds == is.na(ds))
+
+mapaes <- leaflet() |>
+  addTiles() |>
+  addCircles(
+    lng = doses_georef_es$long, 
+    lat = doses_georef_es$lat,
+    label = doses_georef_es$tag,
+    labelOptions = labelOptions(noHide = F),
+    fillOpacity = 0.5,
+    opacity = 1,
+    weight = 8, radius = doses_georef_es$n / 20,
+    color = pallette2(doses_georef_es$ds) )|>
+  addLegend("bottomright",
+            pal = pallette2,
+            values = doses_georef_es$ds,
+            title = "Categorias",
+            opacity = 0.7)
+
+mapaes
+```
+### Fonte: SIPNI web - CGPNI/SVSA/MS. Dados extraidos em 06/12/2023 às 15h15. {data-height=10}
+## Column
+
+### Doses por unidade. Maceió, 2022
+
+```{r}
+doses_georef |>
+  select(nome_google,ds,n) |>
+  filter(ds == "Clínicas privadas" | ds == "Distrito sanitário" |
+                ds == "Maternidades" | ds == "Upas" | ds == "-" | ds == is.na(ds))|>
+  group_by(nome_google,ds) |>
+  summarise(
+    "Nº de doses" = sum(n)
+  )|>
+  arrange(ds) |>
+  rename("Nome da unidade" = nome_google,
+         "Distrito Sanitário" = ds)|>
+  knitr::kable()
+```
+

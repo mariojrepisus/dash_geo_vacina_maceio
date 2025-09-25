@@ -1,0 +1,496 @@
+---
+title: "Calculando cobertura dos dados nominais"
+output: html_document
+date: "2024-01-22"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+
+library(tidyverse)
+## vamo lá. Esse é o arquivo principal pra tratar os dados do sipniweb pras coberturas tambem
+```
+# Tratando  os dados
+```{r tratando os dados}
+## começando as leituras
+## o arquivo de rotina é grande e dividi por ano pra ficar mais fácil
+## renomeei o cabeçalho pelo bloco de notas pra ficar assim:
+## "Vacinado","Produto","Dose","Laboratorio","Lote","Estrategia","Motivo Indicacao","Especialidade","Grupo de Atendimento","Situacao","RA","Idade","Data de Nascimento","Data de Aplicacao","Bairro","Municipio","Pais","Municipio1","Pais1","CNES","Inadvertida","Unidade de Saude"
+## abre o bloco de notas e coloca esse cabecalho pra ter menos dor de cabeça (pq o cabeçalho e os dados ficaram em codificação diferente)
+rotina_22 <- read_csv("rotina_22.csv", 
+                      locale = locale(encoding = "WINDOWS-1252"))|>
+  ## aqui tive que tirar essas duas colunas pq elas vieram a mais na rotina, não me pergunte o porque
+  select(-Municipio1,-Pais1)|>
+  ## aqui tive que colocar todas as informações do cnes como caracter, pq alguns tavam convertendo como dbl (numérico)
+  mutate(CNES = as.character(CNES))
+
+rotina_21 <- read_csv("rotina_21.csv", 
+                      locale = locale(encoding = "WINDOWS-1252"))|>
+  select(-Municipio1,-Pais1)|>
+  mutate(CNES = as.character(CNES))
+
+
+## aqui nas proximas leituras ta mais tranquilo de ler, mas vc tambem pode colocar o cabeçalho pelo bloco de notas pra ficar desse jeito aqui:
+## "Vacinado","Produto","Dose","Laboratorio","Lote","Estrategia","Motivo Indicacao","Especialidade","Grupo de Atendimento","Situacao","RA","Idade","Data de Nascimento","Data de Aplicacao","Bairro","Municipio","Pais","CNES","Inadvertida","Unidade de Saude"
+bloqueio_21_22 <- read_csv("bloqueio_21_22.csv", 
+                      locale = locale(encoding = "WINDOWS-1252"))|>
+  ## sempre transformando cnes em caracter (string)
+  mutate(CNES = as.character(CNES))
+
+campanha_21_22 <- read_csv("campanha_21_22.csv", 
+                           locale = locale(encoding = "WINDOWS-1252"))|>
+  mutate(CNES = as.character(CNES))
+
+especial_21_22 <- read_csv("especial_21_22.csv", 
+                           locale = locale(encoding = "WINDOWS-1252"))|>
+  mutate(CNES = as.character(CNES))
+
+intensif_21_22 <- read_csv("intensif_21_22.csv", 
+                           locale = locale(encoding = "WINDOWS-1252"))|>
+  mutate(CNES = as.character(CNES))
+
+mrv_21_22 <- read_csv("mrv_21_22.csv", 
+                           locale = locale(encoding = "WINDOWS-1252"))|>
+  mutate(CNES = as.character(CNES))
+
+privado_21_22 <- read_csv("privado_21_22.csv", 
+                      locale = locale(encoding = "WINDOWS-1252"))|>
+  mutate(CNES = as.character(CNES))
+
+
+## aqui vou dar um bind_rows pra juntar todas as tabelas de doses
+doses_21_22 <- bind_rows(rotina_21,rotina_22,bloqueio_21_22,campanha_21_22,
+                         especial_21_22,intensif_21_22,mrv_21_22,privado_21_22)
+
+## vendo se nao tem alguma aberração nos dados
+unique(doses_21_22$Produto)
+
+## gosto de tratar as datas e outras informações como caracter (string),
+## acho que dá menos problemas pra analisar
+## ai coloquei essas informações em caracter
+doses_21_22 <- doses_21_22 %>%
+  mutate(`Data de Nascimento` = as.character(`Data de Nascimento`))%>%
+  mutate(`Data de Aplicacao`= as.character(`Data de Aplicacao`)) %>%
+  mutate(CNES =  as.character(CNES)) %>%
+  mutate(Especialidade = as.character(Especialidade)) %>%
+  mutate(Situacao = as.character(Situacao))
+
+## mudança rapida no nome do cabeçalho (por que não fiz antes, não sei)
+doses_21_22 = doses_21_22|>
+  rename("Unidade" = `Unidade de Saude`)
+
+## vendo o estado final do banco das doses
+glimpse(doses_21_22)
+
+## aqui separo informações da data de aplicação como o ano de aplicação
+dados_comp_data <- doses_21_22%>%
+  mutate("mes_aplicacao" = substr(`Data de Aplicacao`,4,5))%>%
+  mutate("ano_aplic" = substr(`Data de Aplicacao`,7,10)) %>%
+  ## e aqui separo a idade do cidadão pela idade que o sistema deu (tudo por string)
+  ## pego os primeiros dois digitos da coluna idade (por extenso) e transformo em numerico
+  mutate("idade_a" = as.numeric(
+    str_replace(
+      str_replace(
+        substr(
+          Idade,
+          1,3
+        ),
+      pattern = " ",
+      replacement = ""
+  ),
+  pattern = "a",
+  replacement = "")))
+
+## separando as faixas etária pra ficar mais fácil tratar os dados depois
+## a divisão das faixas foi um tanto arbitraria aqui pensando nas faixas de cobertura 
+## já pensando que no futuro pode ser automatizado por aqui mesmo esse calculo
+dados_mes_cob <- dados_comp_data %>%
+  mutate("faixa_etaria" = case_when(
+    idade_a == 0 ~ "< 1 ano",
+    idade_a == 1 ~ "1 ano",
+    idade_a == 2 ~ "2 anos",
+    idade_a == 3 ~ "3 anos",
+    idade_a == 4 ~ "4 anos",
+    idade_a >= 5 & idade_a <= 8  ~ "6 - 8 anos",
+    idade_a >= 9 & idade_a <= 10  ~ "9 - 10 anos",
+    idade_a >= 11 & idade_a <= 12  ~ "11 - 12 anos",
+    idade_a >= 13 & idade_a <= 14  ~ "13 - 14 anos",
+    idade_a >= 15 & idade_a <= 29  ~ "15 - 29 anos",
+    idade_a >= 30 & idade_a <= 39  ~ "30 - 39 anos",
+    idade_a >= 40 & idade_a <= 49  ~ "40 - 49 anos",
+    idade_a >= 50 & idade_a <= 59  ~ "50 - 59 anos",
+    idade_a >= 60 ~ "60+ anos",
+  ))
+
+## filtrando os dados por ano = 2022
+dados_22 = dados_mes_cob|>
+  filter(ano_aplic == 2022)
+  
+## lendo o arquivo de população de maceio - atualizar de acordo com o ano a ser analisado
+pop_maceio = read_csv("pop_maceio_2021.csv")
+
+## gerando um arquivo sumarizado dos dados por vacina, dose e idade
+sum_doses_22 = dados_22|>
+  group_by(Produto, Dose, idade_a)|>
+  summarise(
+    "n_doses" = n()
+  )
+
+## separando as populações de <1 ano, 1 ano e 4 anos, para denominador
+pop_0anos = sum(pop_maceio$`<1ano`)
+
+pop_1ano = sum(pop_maceio$`1_ano`)
+
+pop_4anos= sum(pop_maceio$`4_anos`)
+```
+# cobertura penta <1 ano
+```{r }
+filtro_penta = sum_doses_22|>
+  filter(Produto == "DTP/HB/Hib"|Produto == "Hexavalente")|>
+  filter(Dose == "3ª Dose")|>
+  filter(idade_a == 0)
+
+doses_penta = sum(filtro_penta$n_doses)
+
+cob_penta = round((doses_penta/pop_0anos)*100, digits = 2)
+cob_penta
+```
+# cobertura vip <1 ano
+```{r }
+filtro_vip = sum_doses_22|>
+  filter(Produto == "Poliomielite inativada"|
+           Produto == "Poliomielite oral (Bivalente)"|
+           Produto == "Hexavalente"|
+           Produto == "DTPa/Hib/Polio Inativa")|>
+  filter(Dose == "3ª Dose")|>
+  filter(idade_a == 0)
+doses_vip = sum(filtro_vip$n_doses)
+cob_vip = round((doses_vip/pop_0anos)*100, digits = 2)
+cob_vip
+```
+# cobertura pneumococica <1 ano
+```{r }
+filtro_pneumo = sum_doses_22|>
+  filter(Produto == "Pneumocócica 10V"|
+           Produto == "Pneumocócica 13V")|>
+  filter(Dose == "2ª Dose")|>
+  filter(idade_a == 0)
+doses_pneumo = sum(filtro_pneumo$n_doses)
+cob_pneumo = round((doses_pneumo/pop_0anos)*100, digits = 2)
+cob_pneumo
+```
+# cobertura meningococica <1 ano
+```{r }
+filtro_meningo0 = sum_doses_22|>
+  filter(Produto == "Meningocócica conjugada C"|
+           Produto == "Meningocócica A C W Y135")|>
+  filter(Dose == "2ª Dose")|>
+  filter(idade_a == 0)
+doses_meningo0 = sum(filtro_meningo0$n_doses)
+cob_meningo0 = round(
+  (doses_meningo0/pop_0anos)*100, 
+  digits = 2)
+cob_meningo0
+```
+# cobertura bcg <1 ano
+```{r }
+filtro_bcg = sum_doses_22|>
+  filter(Produto == "BCG")|>
+  filter(Dose == "Única")|>
+  filter(idade_a == 0)
+doses_bcg = sum(filtro_bcg$n_doses)
+cob_bcg = round(
+  (doses_bcg/pop_0anos)*100, 
+  digits = 2)
+cob_bcg
+```
+# cobertura hepatite B <1 ano
+```{r }
+filtro_hepb0 = sum_doses_22|>
+  filter(Produto == "Hepatite B")|>
+  filter(Dose == "Dose")|>
+  filter(idade_a == 0)
+doses_hepb0 = sum(filtro_hepb0$n_doses)
+cob_hepb0 = round(
+  (doses_hepb0/pop_0anos)*100, 
+  digits = 2)
+cob_hepb0
+```
+# cobertura febre amarela <1ano
+```{r }
+filtro_fa0 = sum_doses_22|>
+  filter(
+    (Produto == "Febre Amarela-Dose fracionada (0,1 ml)" & Dose == "Dose")|
+    (Produto == "Febre amarela" & Dose == "1ª Dose" )|
+    (Produto == "Febre amarela" & Dose == "Única" )|
+    (Produto == "Febre amarela" & Dose == "Dose Inicial")
+    )|>
+  filter(idade_a == 0)
+doses_fa0 = sum(filtro_fa0$n_doses)
+cob_fa0 = round((doses_fa0/pop_0anos)*100, digits = 2)
+cob_fa0
+```
+# cobertura febre amarela 4 anos
+```{r }
+filtro_fa4 = sum_doses_22|>
+  filter(
+    (Produto == "Febre amarela" & Dose == "Reforço")|
+    (Produto == "Febre amarela" & Dose == "1º Reforço")|
+    (Produto == "Febre amarela" & Dose == "Revacinação")
+    )|>
+  filter(idade_a == 4)
+doses_fa4 = sum(filtro_fa4$n_doses)
+cob_fa4 = round((doses_fa4/pop_4anos)*100, digits = 2)
+cob_fa4
+```
+# cobertura pneumococica 1 ano
+```{r }
+filtro_pneumo1 = sum_doses_22|>
+  filter(
+    (Produto == "Pneumocócica 10V" & Dose == "1º Reforço")|
+    (Produto == "Pneumocócica 10V" & Dose == "Reforço" )|
+    (Produto == "Pneumocócica 13V" & Dose == "1º Reforço" )|
+    (Produto == "Pneumocócica 13V" & Dose == "Reforço")
+    )|>
+  filter(idade_a == 1)
+doses_pneumo1 = sum(filtro_pneumo1$n_doses)
+cob_pneumo1 = round((doses_pneumo1/pop_1ano)*100, 
+  digits = 2)
+```
+# cobertura meningococica 1 ano
+```{r }
+filtro_meningo1 = sum_doses_22|>
+  filter(
+    (Produto == "Meningocócica conjugada C" & Dose == "1º Reforço")|
+    (Produto == "Meningocócica conjugada C" & Dose == "Reforço" )|
+    (Produto == "Meningocócica A C W Y135" & Dose == "1º Reforço" )|
+    (Produto == "Meningocócica A C W Y135" & Dose == "Reforço")
+    )|>
+  filter(idade_a == 1)
+doses_meningo1 = sum(filtro_meningo1$n_doses)
+cob_meningo1 = round(
+  (doses_meningo1/pop_1ano)*100, 
+  digits = 2)
+```
+# cobertura vop r1 1 ano
+```{r }
+filtro_vop1 = sum_doses_22|>
+  filter(
+    (Produto == "Poliomielite inativada" & Dose == "1º Reforço")|
+    (Produto == "Poliomielite oral (Bivalente)" & Dose == "1º Reforço" )|
+    (Produto == "Hexavalente" & Dose == "1º Reforço" )|
+    (Produto == "Tríplice acelular/poliomelite inativada" & Dose == "1º Reforço")
+  )|>
+  filter(idade_a == 1)
+doses_vop1 = sum(filtro_vop1$n_doses)
+cob_vop1 = round(
+  (doses_vop1/pop_1ano)*100, 
+  digits = 2)
+```
+# cobertura vop r2 4 anos
+```{r }
+filtro_vop4 = sum_doses_22|>
+  filter(
+    (Produto == "Poliomielite inativada" & Dose == "2º Reforço")|
+    (Produto == "Poliomielite oral (Bivalente)" & Dose == "2º Reforço")
+  )|>
+  filter(idade_a == 4)
+doses_vop4 = sum(filtro_vop4$n_doses)
+cob_vop4 = round(
+  (doses_vop4/pop_4anos)*100, 
+  digits = 2)
+```
+# cobertura tríplice viral d1 1 ano
+```{r }
+filtro_tv1 = sum_doses_22|>
+  filter(
+    (Produto == "Tríplice viral" & Dose == "1ª Dose")|
+    (Produto == "Tetra Viral" & Dose == "1ª Dose")
+    )|>
+  filter(idade_a == 1)
+doses_tv1 = sum(filtro_tv1$n_doses)
+cob_tv1 = round(
+  (doses_tv1/pop_1ano)*100, 
+  digits = 2)
+```
+# cobertura tríplice viral d2 1 ano
+```{r }
+filtro_tv2 = sum_doses_22|>
+  filter(
+    (Produto == "Tríplice viral" & Dose == "2ª Dose")|
+    (Produto == "Tetra Viral" & Dose == "Única")
+    )|>
+  filter(idade_a == 1)
+doses_tv2 = sum(filtro_tv2$n_doses)
+cob_tv2 = round(
+  (doses_tv2/pop_1ano)*100, 
+  digits = 2)
+```
+# cobertura varicela d1 1 ano
+```{r }
+filtro_varc1 = sum_doses_22|>
+  filter(
+    (Produto == "Varicela(atenuada)" & Dose == "1ª Dose")|
+    (Produto == "Tetra Viral" & Dose == "Única" )|
+    (Produto == "Tetra Viral" & Dose == "1ª Dose" )
+    )|>
+  filter(idade_a == 1)
+doses_varc1 = sum(filtro_varc1$n_doses)
+cob_varc1 = round(
+  (doses_varc1/pop_1ano)*100, 
+  digits = 2)
+```
+# cobertura varicela d2 4 ano
+```{r }
+filtro_varc4 = sum_doses_22|>
+  filter(
+    (Produto == "Varicela(atenuada)" & Dose == "2ª Dose")|
+    (Produto == "Tetra Viral" & Dose == "Única")|
+    (Produto == "Tetra Viral" & Dose == "2ª Dose")
+    )|>
+  filter(idade_a == 4)
+doses_varc4 = sum(filtro_varc4$n_doses)
+cob_varc4 = round(
+  (doses_varc4/pop_4anos)*100, 
+  digits = 2)
+```
+# cobertura dtp r1 1 anos
+```{r}
+filtro_dtp1 = sum_doses_22|>
+  filter(
+    (Produto == "Tríplice bacteriana" & Dose == "1º Reforço")
+    |
+    (Produto == "Tríplice bacteriana acelular (adulto)- dTpa" & Dose == "1º Reforço")
+    |
+    (Produto == "Tríplice acelular infantil" & Dose == "1º Reforço")
+    |
+    (Produto == "DTP/HB/Hib" & Dose == "1º Reforço")
+    |
+    (Produto == "Hexavalente" & Dose == "1º Reforço") 
+    |
+    (Produto == "Tríplice acelular/poliomelite inativada" & Dose == "1º Reforço")
+  )|>
+  filter(idade_a == 1)
+doses_dtp1 = sum(filtro_dtp1$n_doses)
+cob_dtp1 = round(
+  (doses_dtp1/pop_1ano)*100, 
+  digits = 2)
+```
+# cobertura dtp r2 4 anos
+```{r }
+filtro_dtp4 = sum_doses_22|>
+  filter(
+    (Produto == "Tríplice bacteriana" & Dose == "2º Reforço")
+    |
+    (Produto == "Tríplice bacteriana acelular (adulto)- dTpa" & Dose == "2º Reforço")
+    |
+    (Produto == "Tríplice acelular infantil" & Dose == "2º Reforço")
+    |
+    (Produto == "DTP/HB/Hib" & Dose == "2º Reforço")
+    |
+    (Produto == "Hexavalente" & Dose == "2º Reforço") 
+    |
+    (Produto == "Tríplice acelular/poliomelite inativada" & Dose == "2º Reforço")
+  )|>
+  filter(idade_a == 4)
+doses_dtp4 = sum(filtro_dtp4$n_doses)
+cob_dtp4 = round(
+  (doses_dtp4/pop_4anos)*100, 
+  digits = 2)
+```
+
+# Tabelas das coberturas
+
+## cobertura <1 ano
+```{r tabela final <1 ano}
+## cobertura <1 ano
+nomes_0anos = c("BCG (DU - <1ano)",
+                     "Hepatite B (D - <1 ano)",
+                     "Pentavalente (D3 - <1 ano)",
+                     "Poliomielite (D3 - <1 ano)",
+                     "Pneumocócica (D2 - <1 ano)",
+                     "Meningocócica (D2 - <1 ano)",
+                     "Febre amarela (D - <1 ano)")
+doses_0anos = c(doses_bcg,
+                doses_hepb0,
+                doses_penta,
+                doses_vip,
+                doses_pneumo,
+                doses_meningo0,
+                doses_fa0)
+
+cobertura_0anos = c(cob_bcg,
+                    cob_hepb0,
+                    cob_penta,
+                    cob_vip,
+                    cob_pneumo,
+                    cob_meningo0,
+                    cob_fa0)
+
+cob_0anos = tibble(nomes_0anos,doses_0anos,cobertura_0anos)|>
+  rename("Vacina" = nomes_0anos,
+         "Nº de doses" = doses_0anos,
+         "Cob 22 (%)" = cobertura_0anos)
+cob_0anos
+
+
+
+```
+
+
+
+## cobertura 1 ano
+
+```{r tabela final 1 ano}
+nomes_1ano = c("DTP (Ref1 - 1 ano)",
+                     "Poliomielite oral (Ref1 - 1 ano)",
+                     "Tríplice viral (D1 - 1 ano)",
+                     "Tríplice viral (D2 - 1 ano)",
+                     "Pneumocócica (Ref1 - 1 ano)",
+                     "Meningocócica (Ref1 - 1 ano)",
+                     "Varicela (D1 - 1 ano)")
+
+doses_1ano = c(doses_dtp1,
+                doses_vop1,
+                doses_tv1,
+                doses_tv2,
+                doses_pneumo1,
+                doses_meningo1,
+                doses_varc1)
+
+cobertura_1ano = c(cob_dtp1,
+                cob_vop1,
+                cob_tv1,
+                cob_tv2,
+                cob_pneumo1,
+                cob_meningo1,
+                cob_varc1)
+
+cob_1ano = tibble(nomes_1ano,doses_1ano,cobertura_1ano)|>
+  rename("Vacina" = nomes_1ano,
+         "Nº de doses" = doses_1ano,
+         "Cob 22 (%)" = cobertura_1ano)
+cob_1ano
+```
+
+## cobertura 4 anos
+```{r tabela final 4 ano}
+nomes_4anos = c("DTP (Ref2 - 4 anos)",
+               "Poliomielite oral (Ref2 - 4 anos)",
+               "Varicela (D2 - 4 anos)")
+
+doses_4anos = c(doses_dtp4,
+                doses_vop4,
+                doses_varc4)
+
+cobertura_4anos = c(cob_dtp4,
+                cob_vop4,
+                cob_varc4)
+
+cob_4anos = tibble(nomes_4anos,doses_4anos,cobertura_4anos)|>
+  rename("Vacina" = nomes_4anos,
+         "Nº de doses" = doses_4anos,
+         "Cob 22 (%)" = cobertura_4anos)
+cob_4anos
+
+```
